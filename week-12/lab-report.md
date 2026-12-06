@@ -277,7 +277,7 @@ Note: the sheet's formulas were prepared by the assistant before the import, so 
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | `git diff` of the changed files, then the pull request on GitHub; the tests run before a commit | no diff: a change is a cell edit, visible only in File → Version history, cell by cell; no pull request |
+| How a change is reviewed | `git diff` of the changed files, then the pull request on GitHub; the tests are run manually (by my scripts) before each commit, there is no hook or CI | no diff: a change is a cell edit, visible only in File → Version history, cell by cell; no pull request |
 | How it is exported | it is source code in the repository; `npm run build` makes the deployable files | File → Download as .xlsx (keeps the formulas) or .csv (values only); copied by me into `lowcode/` |
 | How it is version-controlled | git commits on branch `week-12` | Google's automatic version history in my account; the export in `lowcode/` is a manual snapshot |
 
@@ -333,13 +333,96 @@ implementation + debugging from §7.1, in minutes.
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+
+Attached: week-12/lab-report.md (sections 1-9.1 as committed: the contract, the T1-T8 table, the minutes and the security checklist)
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+I compared the two builds using only what this report states. I haven't seen the code, the sheet, the screenshots or `code-run.txt`. I'm also the model that drafted both builds, so treat this review as one more claim to check, not an independent audit.
+
+## Bottom line
+
+On the eight contract tests the builds are tied: both report 8/8. That tie is narrower than it looks. T1–T7 only use well-formed input, and the sheet's verdicts come from seven manual screenshots with no repeatable test.
+
+Reading the formulas in §5.2 turns up several inputs where the sheet will give a different reason code or a misleading message than the code build. None of them is covered by T1–T8.
+
+On maintainability, review and version control, the code build is ahead on the evidence given.
+
+The low-code build's security results are mostly "not inspected" or "can't inspect" rather than "inspected and fine." Its five `ok` or `n/a` results should not be read as the safer score.
+
+## Correctness
+
+**What the evidence supports**
+- Both builds give the expected code for T1–T7 as written.
+- The code side's 89 passing tests are a repeatable result, if `code-run.txt` exists and shows them.
+- The low-code side's results are one manual pass. Nothing re-runs them after a formula edit.
+
+**Where the sheet's formulas diverge from the contract or the code build** (derived from the §5.2 formulas; each needs a run to confirm)
+
+| Input | What the sheet does | Contract or code build | Evidence to verify |
+| --- | --- | --- | --- |
+| B5 `now` empty or `abc` | B13 becomes `"bad"`. `B12<=B13` compares a number with text, which in Excel (and very likely Sheets) is TRUE, so the result is `past_time` | code reports an invalid current time as `invalid_time` (its own limitations note) | type `abc` in B5 with T1 inputs; screenshot B8 and B9 |
+| B2 typed as a bare number, e.g. `1130` | `MOD(1130,1)=0` gives 00:00, so the result is `past_time`, "Choose a start time later than now." | `parseHHMM` rejects it, so `invalid_time` | type `1130` in B2; screenshot |
+| B2 `25:00` or `11:30:45` | Sheets usually turns these into time values. MOD and ROUND then accept them as 01:00 or 11:31 | `parseHHMM` accepts only 00:00–23:59 | type each into B2; screenshot B12 and B8 |
+| B3 `1e2` | Sheets stores 100 as a number, so the duration is accepted | code accepts digits only, so `invalid_time` | type `1e2` in B3 on both builds |
+| End after 24:00, e.g. 23:30, 60 min | `invalid_time` is correct, but B9 says "Enter a duration from 1 to 120 minutes." when 60 is already in range | depends on the code's message, which isn't shown | run 23:30/60 on both; compare messages for SC6 |
+| End exactly 24:00, e.g. 23:00, 60 min | available; B9 shows "23:00-00:00" | code allows it; the message format is unknown | run 23:00/60 on both |
+| Start equal to now (09:00) | `B12<=B13`, so `past_time` | contract says "in the future"; the code's handling at equality isn't shown | run 09:00/30 on both |
+| B4 empty | treated as not blocked (fails open) | the code's select can't be empty | clear B4; check whether data validation is set to "Reject input" (Data → Data validation screenshot) |
+
+**Code-side gaps**
+- `Object.freeze` is shallow. If only the array or `ROOM_A101` is frozen, each booking object can still be changed. To verify, a test should assert `Object.isFrozen(b)` for each booking, or assigning `bookings[0].start` should throw in strict mode.
+- The tests and the code came from the same assistant. "Expected values copied from README 3.5" can be checked with a side-by-side diff of README §3.5 and the T1–T8 assertions in `src/contract.test.ts`.
+
+## Maintainability
+
+- **Code:** validation, rules and display are separate files, and the booking rule order is reused from the unchanged `src/booking.ts`. Changes show up in `git diff` and run against 89 tests.
+- **Sheet:** the whole rule is one nested IF in B8.
+  - The overlap check in B16 hard-codes rows 20 and 21. A third booking in row 22 would be silently ignored.
+  - Each booking is stored twice: as text in column B (used in the message) and as minutes in C and D (used in the check). The two can drift apart.
+  - There are no protected ranges, so a formula edit breaks things with no test to catch it.
+  - Evidence: add a test booking in row 22 overlapping 12:00 and run 12:00/60. Also check Data → Protect sheets and ranges.
+
+## Portability
+
+- **Code:** runs anywhere with Node. Lock-in is low; the risk is ageing dependencies (see SCA below).
+- **Sheet:** `.xlsx` keeps the formulas, and all the functions used exist in Excel and LibreOffice. That doesn't prove the dropdown, time parsing and TEXT formatting behave the same elsewhere, since typed-time parsing depends on locale. Evidence: open `lowcode/*.xlsx` in Excel or LibreOffice, re-run T1–T7, and screenshot. The `.csv` keeps values only, so it is a snapshot, not a portable build.
+
+## Cost
+
+Both cost nothing in cash. The real costs are different:
+- **Code:** time to keep dependencies updated (24 open advisories now).
+- **Sheet:** dependence on one personal Google account and Google's terms. There is no export path that keeps both the rules and a reviewable history.
+
+Neither cost was measured; both are impressions.
+
+## Security
+
+| Area | Report says | What's actually established | Evidence needed |
+| --- | --- | --- | --- |
+| Input / output handling, code | ok | the parser rejects the three hostile durations. Every invalid-input message is a fixed string, so the hostile text never reaches the page, which makes this a weak XSS test | grep `app/src` for `dangerouslySetInnerHTML` and `innerHTML` (output saved); check whether any user input is ever echoed into the message |
+| Input / output handling, sheet | ok | true for the duration cell. Untested: an input cell is a formula cell, so typing `=IMPORTDATA("https://…")` or `=IMAGE(…)` into B2 would run and make a network request | type `=1+1` into B2 and screenshot. If it evaluates, input is not data-only |
+| Permissions, sheet | Restricted | asserted, no screenshot cited. The originally uploaded `.xlsx` may be a separate Drive file with its own sharing | Share-dialog screenshot of both the sheet and the uploaded file; File → Version history to confirm no other editors |
+| Connector access, sheet | n/a | "no Form or Apps Script" doesn't cover formula-based access. IMPORTXML, IMPORTDATA, IMPORTRANGE and IMAGE fetch external data with no connector | Extensions → Apps Script showing an empty project; a search of all formulas for `IMPORT` and `IMAGE` |
+| SCA, code | issue | 24 advisories, described as "dev tools" only | `npm audit --omit=dev` output. If it's 0, the risk is the dev server, which matters only if started with `--host` |
+| SCA, sheet | n/a | "Google patches it" means unauditable, not "no risk". The account itself is the only access control | screenshot showing 2-step verification on the account; record this as an accepted, unverified dependency, not `n/a` |
+| DAST, both | ok | the code's DAST evidence is a unit test, not a browser run. The sheet's is three typed values | a screenshot of the running page with `<img src=x onerror=alert(1)>` in the duration field and no alert; the `=…` test above for the sheet |
+
+## Unsupported assumptions in the report itself
+
+| Assumption | Where | Evidence to verify |
+| --- | --- | --- |
+| Build time 11 vs 2 minutes is comparable | §7.1, §9.1 | It isn't. The sheet's formulas were pre-written, and code implementation (20:04–20:15) overlaps low-code setup (20:04–20:07). Report it as "not comparable" or time a fresh formula edit |
+| Defects 1 vs 0 | §7.2 | The code's 1 is a pre-existing lint error outside the Week 12 files, while its 24 advisories aren't counted. The sheet's 0 comes from no comparable search. Define "defect" once, then apply it to both, e.g. the divergence table above |
+| T8 low-code: "no row was added" | §6 | `lowcode-t7.png` shows the end state, not that nothing changed in between. Use a File → Version history screenshot covering 20:09–20:11 |
+| The code screenshots show the student's build | §2.3, §4.5 | They were taken by the assistant from "the same code". Retake `code-desktop.png` and `code-narrow.png` on your machine, or keep the disclosure prominent |
+| "Tests run before a commit" | §7.3 | Show a pre-commit hook or a CI workflow file. Otherwise say "run manually" |
+| 89 passed on my computer | §4.4, §6 | `code-run.txt` must be your own terminal output (path `C:/Users/sulta/...`), not the assistant's sandbox run |
+
+The evidence favours the code build on regression safety, reviewability and separation of concerns. The 8/8 tie and the security `ok` results don't separate the two until the sheet's divergent inputs, its formula-injection behaviour and its sharing settings have been checked with the evidence listed above.
 ```
 
 ### 9.3 Its claims, checked
@@ -348,15 +431,24 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| "`Object.freeze` is shallow … each booking object can still be changed" | opened `app/src/lib/contractData.ts`: the list and each booking (B1, B2) are wrapped in `Object.freeze`, so no booking object can be changed; T8 passed | unsupported |
+| "89 passed on my computer … `code-run.txt` must be your own terminal output, not the assistant's sandbox run" | opened `evidence/code-run.txt`: it is my own run on Windows (path `C:/Users/.../se-practice/week-12/app`, started 20:15:53), 4 files, 89 passed | unsupported |
+| "Build time 11 vs 2 minutes is comparable" is an unsupported assumption: the sheet's formulas were pre-written and the times overlap | compared §7.1 with my clock times: code implementation 20:04-20:15 and sheet setup 20:04-20:07 do overlap, and the formulas came ready in the .xlsx | confirmed |
+| "Tests run before a commit" needs a hook or CI | looked for `.husky/`, a git hook or `.github/workflows/` in the repository: none; the tests were run by my scripts by hand, so I corrected §7.3 | confirmed |
+| B5 `now` = `abc` gives `past_time` instead of `invalid_time`, because `B12<=B13` compares a number with text | read the B8 formula: an invalid `now` is not checked before the past_time comparison; not typed into my sheet yet | plausible |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+
+In quality the two versions are equal: both passed 8/8 tests. The low-code version was built faster
+(2 minutes against 11) and had 0 defects against 1. But these 9 minutes of savings do not outweigh
+maintenance. The code is in git, so every change to a rule shows in a diff, can be sent for review and
+run against the automated tests. The sheet has neither a diff nor a review, so a mistake in a formula
+would be noticed only from the result. The main downside of the code is the 24 npm vulnerabilities:
+they need to be closed by updating the dependencies before launch.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -364,7 +456,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | the checker run is clean |
 
 ---
 
@@ -379,3 +471,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+The AI built the code-based version and wrote the formulas for the low-code version in a Google Sheet.
+It warned that it had run the tests only in its own environment, so I ran them on my computer: 89
+passed. It listed the old lint error and the 24 npm vulnerabilities as limitations but did not fix
+them; I also saw the vulnerabilities myself when installing the dependencies. In the sheet I entered
+T1-T8 myself and compared the answers with the expected ones. For example, T7 (13:00, 60 min) gave
+available, so intervals that only touch do not count as an overlap. Both versions passed 8/8, but in
+the code-based one I found 1 defect. The main conclusion: an AI result cannot be accepted without
+running the tests yourself.
