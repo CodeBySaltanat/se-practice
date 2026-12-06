@@ -106,14 +106,17 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/contract/validation.ts` (`parseHHMM`, `parseDuration`, `validateInput`) | turns the raw start, duration and current time into minutes, or says which input is unusable; decides nothing about availability |
+| Availability calculation | `src/contract/availability.ts` (`checkAvailability`), using `availabilityReason` in `src/booking.ts` | end = start + duration; the rules in the contract's order give `isAvailable`, `reasonCode` and `message`; deterministic, no clock, never changes the bookings |
+| UI display | `src/components/ContractChecker.tsx` (rendered by `src/App.tsx`) | the four inputs and the result panel; shows the decision, the message and the code as plain text, and B1/B2 read-only |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm install
+npm run dev        # the page, http://localhost:5173
+npx vitest run     # the tests, T1-T8 are in src/contract.test.ts
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -122,14 +125,35 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my week-12/app project (React + TypeScript, Vite, Vitest). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
+
+Contract: week-12/README.md §3 (fixed data, inputs and outputs, the rules in order with the six reason codes, SC1-SC6, T1-T8).
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+I implemented the contract in week-12/app as three separate parts, reusing the Week 11 rule table so the rules and their order are not written a second time.
+
+Changed or added files:
+1. src/lib/contractData.ts (new) - the fixed data of README 3.1: Room A-101, B1 10:00-11:00 and B2 14:00-15:00, frozen with Object.freeze so no check can change them; DEFAULT_NOW = 09:00.
+2. src/contract/validation.ts (new) - VALIDATION only: parseHHMM (00:00-23:59), parseDuration (digits only, so "abc", "-5", "30.5" and HTML strings are rejected), validateInput. It never decides availability.
+3. src/contract/availability.ts (new) - the AVAILABILITY CALCULATION: checkAvailability({ start, durationMinutes, roomBlocked, now, bookings }) returns { isAvailable, reasonCode, message }. end = start + duration. The decision is availabilityReason from src/booking.ts (unchanged), whose order is the contract's: invalid_time, past_time, too_long, room_blocked, overlap, available. Touching endpoints do not overlap. Deterministic: no clock, no I/O.
+4. src/components/ContractChecker.tsx (new) - the UI DISPLAY: start (time), duration (text field, numeric keyboard), room blocked (no/yes), current time (09:00 by default); shows Available/Unavailable, the message, isAvailable and reasonCode as plain React text (no innerHTML), and B1/B2 read-only. One column on a phone, two from 768 px.
+5. src/App.tsx (changed) - renders ContractChecker instead of the Week 11 RoomChecker. RoomChecker, explain.ts and their tests are left unchanged.
+6. src/contract.test.ts (new) - T1-T8 of README 3.5 on checkAvailability, plus hostile durations, end after 24:00, rule order, and the parsers.
+
+No booking rule was changed. src/booking.ts is not edited.
+
+Tests: I ran them in my own sandbox copy of your Week 11 app, not on your machine: npx vitest run gave 4 files, 89 passed (89), and tsc --noEmit passed. Your own run is the one that counts; please run npx vitest run in week-12/app and keep that output.
+
+Limitations:
+- One day only, no dates; times are whole minutes; the current time is an input, not the clock.
+- An invalid start or current time is reported as invalid_time with its own sentence; the contract has no separate code for it.
+- An end exactly at 24:00 is allowed (rule 1 only forbids "after 24:00"), but a time field cannot show 24:00.
+- npm run lint reports one error that is already in the Week 11 code (an unused import minutesToLabel in src/components/RoomChecker.tsx); I did not touch that file.
+- The dependency warnings from npm install (24 vulnerabilities) are unchanged; no package was added or upgraded.
 ```
 
 ### 4.4 Every changed file, decided
@@ -138,13 +162,24 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `src/lib/contractData.ts` | new: Room A-101, B1 and B2, frozen; DEFAULT_NOW 09:00 | accept | exactly the fixed data of README 3.1; frozen data supports SC5 and T8 |
+| `src/contract/validation.ts` | new: parsing of start, duration and now | accept | validation is separate from the rules; "abc", "-5" and "30.5" are rejected as the contract requires |
+| `src/contract/availability.ts` | new: `checkAvailability` with start + duration, reason code and message | accept | it reuses the unchanged rule order of `src/booking.ts`; T1-T7 give the expected codes |
+| `src/components/ContractChecker.tsx` | new: the page with the four inputs and the result | accept | no rule in the UI; plain React text, no `innerHTML` |
+| `src/App.tsx` | renders `ContractChecker` instead of the Week 11 `RoomChecker` | accept | the page must take a start and a duration; the Week 11 files stay and their tests still pass |
+| `src/contract.test.ts` | new: T1-T8 and hostile inputs | accept | the expected values are copied from README 3.5, not from the build; 89 passed on my computer |
+| `src/booking.ts` | not changed | accept | no booking rule was changed, so nothing to reject |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+
+`code-desktop.png`: the new page at 1280 px, request and decision side by side, T1 (11:30, 60 min,
+not blocked, now 09:00) → Available, `isAvailable: true · reasonCode: available`, B1 and B2 listed.
+`code-narrow.png`: the same page at phone width (iPhone 13, 390 px): one column, nothing cut off or
+scrolling sideways. Nothing extra was needed: the layout is one column below 768 px. Both screenshots
+were taken by the assistant with Playwright from the same code (disclosed in AI_USAGE.md).
 
 ---
 
@@ -154,22 +189,22 @@ is long):
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets (a spreadsheet with input cells, formulas and a fixed bookings table; README FAQ) |
+| Plan (must be a free one: say so) | free personal Google account, no paid Workspace plan |
+| Built-in AI used (`no`, or `yes` and for what) | no (Gemini in Sheets was not used). The formulas were drafted by the external assistant (Claude Opus 5.5) as an .xlsx that I imported and checked; disclosed in AI_USAGE.md |
+| Export (what is in `lowcode/`) | the sheet downloaded from Google Sheets as .xlsx and .csv (File → Download) |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | cell B2 (`start`), text `HH:MM` |
+| Duration control | cell B3 (`durationMinutes`) |
+| Room-status control | cell B4 (`roomBlocked`), data-validation dropdown `no` / `yes` |
+| Current-time control | cell B5 (`now`), 09:00 |
+| Bookings data (where B1 and B2 live) | rows 20-21: id, time, startMin, endMin (B1 600-660, B2 840-900); only read by formulas, never written |
+| Availability workflow (the rules, in order) | B8 is one nested IF in the contract's order: invalid_time (bad start, duration not a whole number above 0, or end after 1440) → past_time (start ≤ now) → too_long (> 120) → room_blocked → overlap (start < booking end and end > booking start) → available; B7 and B9 read B8 |
+| Expressions or scripts (paste each one) | B12 startMin `=IF(ISNUMBER(B2),ROUND(MOD(B2,1)*1440,0),IFERROR(IF(AND(LEN(TRIM(B2))=5,MID(TRIM(B2),3,1)=":",VALUE(LEFT(TRIM(B2),2))>=0,VALUE(LEFT(TRIM(B2),2))<=23,VALUE(RIGHT(TRIM(B2),2))>=0,VALUE(RIGHT(TRIM(B2),2))<=59),VALUE(LEFT(TRIM(B2),2))*60+VALUE(RIGHT(TRIM(B2),2)),"bad"),"bad"))` · B13 nowMin: the same on B5 · B14 `=IFERROR(AND(ISNUMBER(B3),B3=INT(B3),B3>0),FALSE)` · B15 `=IF(AND(B14,ISNUMBER(B12)),B12+B3,"bad")` · B16 `=IF(ISNUMBER(B15),IF(AND(B12<D20,B15>C20),A20&" "&B20,IF(AND(B12<D21,B15>C21),A21&" "&B21,"")),"")` · B8 `=IF(NOT(ISNUMBER(B15)),"invalid_time",IF(B15>1440,"invalid_time",IF(B12<=B13,"past_time",IF(B3>120,"too_long",IF(LOWER(TRIM(B4))="yes","room_blocked",IF(B16<>"","overlap","available"))))))` · B7 `=B8="available"` · B9 `=IF(B8="available","Room A-101 is available "&TEXT(B12/1440,"hh:mm")&"-"&TEXT(B15/1440,"hh:mm")&".",IF(B8="overlap","Overlaps the booking "&B16&".",IF(B8="room_blocked","Room A-101 is blocked.",IF(B8="too_long","A booking can last at most 120 minutes.",IF(B8="past_time","Choose a start time later than now.",IF(ISNUMBER(B12),"Enter a duration from 1 to 120 minutes.","Enter a start time as HH:MM."))))))` |
 
 ### 5.3 What the builder cannot implement
 
@@ -178,11 +213,17 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| a page with real input controls (time picker, number field) | the inputs are plain cells; only B4 has a dropdown. I labelled the yellow input cells and the formula handles any text typed there |
+| automated tests (T1-T8 as a test suite) | Sheets has no test runner: T1-T8 were run by typing each input into B2-B4 and reading B7-B9; one screenshot per case (`evidence/lowcode-t1.png` … `t7.png`) |
+| keeping the rules apart from the data and the display | everything is in one sheet; anyone with edit access could change a formula or a booking row. Access stays Restricted (only my account) |
 
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+
+No result is mocked: every value in B7-B9 was computed by the sheet's formulas from the inputs I typed.
+Not real by design: the room and the bookings are fictional, and `now` is a typed value (09:00), not
+the clock. The sheet holds one request at a time; there is no list of past requests.
 
 ---
 
@@ -193,14 +234,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | | | | |
-| T8 | run T1-T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 min | Available · `available` | test T1 passed: isAvailable true, `available`, "Room A-101 is available 11:30-12:30." | PASS | TRUE · `available` · "Room A-101 is available 11:30-12:30." (lowcode-t1.png) | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | test T2 passed: false, `overlap`, "Overlaps the booking B1 10:00-11:00." | PASS | FALSE · `overlap` · "Overlaps the booking B1 10:00-11:00." (lowcode-t2.png) | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | test T3 passed: false, `room_blocked` | PASS | FALSE · `room_blocked` · "Room A-101 is blocked." (lowcode-t3.png) | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | test T4 passed: false, `invalid_time` | PASS | FALSE · `invalid_time` · "Enter a duration from 1 to 120 minutes." (lowcode-t4.png) | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | test T5 passed: false, `too_long` | PASS | FALSE · `too_long` · "A booking can last at most 120 minutes." (lowcode-t5.png) | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | test T6 passed: false, `past_time` | PASS | FALSE · `past_time` · "Choose a start time later than now." (lowcode-t6.png) | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | test T7 passed: true, `available` (13:00-14:00 touches B2) | PASS | TRUE · `available` · "Room A-101 is available 13:00-14:00." (lowcode-t7.png) | PASS |
+| T8 | run T1-T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | test T8 passed: after T1-T7 the list is still B1 600-660 and B2 840-900, and frozen (`code-run.txt`: 89 passed) | PASS | after T1-T7 rows 20-21 are still B1 10:00-11:00 (600-660) and B2 14:00-15:00 (840-900); no row was added (lowcode-t7.png) | PASS |
 
 ---
 
