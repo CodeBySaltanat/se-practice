@@ -251,27 +251,35 @@ the clock. The sheet holds one request at a time; there is no list of past reque
 
 Whole minutes, timed as you went.
 
+From the clock: code setup 19:59-20:01 (branch, project, `npm install`, baseline run); code
+implementation 20:04 (prompt sent) to 20:15 (files applied, script started); code testing 20:15-20:16
+(`npx vitest run`, 89 passed). Low-code setup 20:04-20:07 (upload and import into Google Sheets);
+implementation 20:07-20:09 (checking the formulas, the dropdown and the sharing setting); testing
+20:09-20:11 plus the T8 look (screenshot times). No debugging on either side: nothing failed.
+Note: the sheet's formulas were prepared by the assistant before the import, so the low-code
+"implementation" minutes are checking time, not writing time.
+
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 3 | 3 |
+| Implementation | 11 | 2 |
+| Debugging | 0 | 0 |
+| Testing | 1 | 3 |
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 1 | 0 |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | `git diff` of the changed files, then the pull request on GitHub; the tests run before a commit | no diff: a change is a cell edit, visible only in File → Version history, cell by cell; no pull request |
+| How it is exported | it is source code in the repository; `npm run build` makes the deployable files | File → Download as .xlsx (keeps the formulas) or .csv (values only); copied by me into `lowcode/` |
+| How it is version-controlled | git commits on branch `week-12` | Google's automatic version history in my account; the export in `lowcode/` is a manual snapshot |
 
 ### 7.4 Measured or impression
 
@@ -279,8 +287,11 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Both builds passed T1-T8: 8/8 on each side (§6). | measured |
+| Build and repair took 11 minutes for the code build and 2 minutes for the sheet (§7.1), but the sheet's formulas were written beforehand by the assistant. | measured |
+| The code build has 1 unresolved defect (the old lint error in `RoomChecker.tsx`), the sheet 0. | measured |
+| The sheet is quicker to check by eye, but its whole rule is one long nested IF in B8, which feels harder to read and change than `availability.ts`. | impression |
+| A change in the sheet would be harder to review than a git diff. | impression |
 
 ---
 
@@ -290,14 +301,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | durations `abc`, `-5`, `<img src=x onerror=alert(1)>`; how the message is rendered | ok | ok | code: `validation.ts` accepts digits only → `invalid_time`; the message is React text, no `innerHTML` in `src/contract` or `ContractChecker.tsx`; the hostile-input test passed (`code-run.txt`). Sheet: all three gave "Enter a duration from 1 to 120 minutes." in B9; a cell shows text, nothing is rendered as HTML |
+| Permissions and public sharing | who can open or edit each build | ok | ok | code: runs only on my localhost (Vite: "Network: use --host to expose"), not deployed. Sheet: sharing is "Restricted", only my account |
+| Secrets | keys or tokens in the code, the sheet and the screenshots | ok | ok | code: no `.env`, no key; the checker's key scan of `app/` (A2) is clean. Sheet: no API, no key, no script; screenshots show only fictional data |
+| Connector access | which data sources each build connects to | n/a | n/a | neither build connects to anything: the code holds B1/B2 as a constant in `contractData.ts`; the sheet holds them in rows 20-21, with no Form, Apps Script or external source |
+| Dependency and platform updates (SCA) | `npm audit` on the code build; who patches the builder | issue | n/a | code: `npm audit` reports 24 vulnerabilities (2 low, 7 moderate, 12 high, 3 critical) in the dev tools (`evidence/npm-audit.txt`). Sheet: n/a, Google patches the platform and I cannot audit it |
+| Safe manual runtime checks (DAST) | hostile inputs on my own running builds | ok | ok | code: the page running on my own localhost:5173 (`evidence/code-local.png`); the three hostile durations go through `checkAvailability` in the passing test → `invalid_time`, no alert. Sheet: typed the three values into my own sheet: the `invalid_time` message each time, nothing executed |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
@@ -310,12 +321,12 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | §6: every case gave the expected code on both sides |
+| Build and repair time | 11 min | 2 min | §7.1, implementation + debugging (11 + 0 and 2 + 0); the sheet's formulas were prepared by the assistant beforehand |
+| Customization | any layout and control: time picker, numeric field, one column on a phone (`code-narrow.png`) | cells and one dropdown only; no time picker, a grid layout (`lowcode-t1.png`) | screenshots in `evidence/` |
+| Security controls | separate validation, React text output, a hostile-input test; issue: 24 npm vulnerabilities | Restricted sharing; validation only inside the formula; anyone with edit access could change a rule or a booking | §8 |
+| Versioning / portability | git history, diffs and a PR; runs anywhere with Node | Google version history; .xlsx/.csv export, formulas also open in Excel; no diff review | §7.3, `lowcode/` |
+| Ongoing cost | 0: open-source tools; my time to update the dependencies | 0: free personal Google account; depends on that account and Google's terms | §5.1, §8 |
 
 ### 9.2 The comparison prompt and the answer
 
