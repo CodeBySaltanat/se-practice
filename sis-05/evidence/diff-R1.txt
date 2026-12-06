@@ -1,0 +1,19 @@
+diff --git a/sis-05/project/src/lib/timeUtils.ts b/sis-05/project/src/lib/timeUtils.ts
+index 265bfd1..35f3223 100644
+--- a/sis-05/project/src/lib/timeUtils.ts
++++ b/sis-05/project/src/lib/timeUtils.ts
+@@ -32,8 +32,12 @@ export function durationLabel(mins: Minutes): string {
+ // "HH:MM" from an <input type="time"> -> minutes, or null when empty or malformed.
+ export function parseTimeInput(value: string): Minutes | null {
+   if (!value) return null;
+-  const [h, m] = value.split(':').map(Number);
+-  if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
++  // Only real clock times "HH:MM", 00:00-23:59 (risk R1): "12:75" or "25:00" are not read as other times.
++  const match = /^(\d{1,2}):(\d{2})$/.exec(value);
++  if (!match) return null;
++  const h = Number(match[1]);
++  const m = Number(match[2]);
++  if (h > 23 || m > 59) return null;
+   return h * 60 + m;
+ }
+ 

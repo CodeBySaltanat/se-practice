@@ -1,0 +1,78 @@
+
+ RUN  v2.1.9 C:/Users/sulta/se-practice/sis-05/project
+
+ ✓ src/filter.test.ts (7 tests) 3ms
+ ❯ src/booking.test.ts (27 tests | 1 failed) 7ms
+   × canBook - SIS 05 regression test for risk R2 > R2 a malformed booking 700-600 (end before start) does not let 620-680 through as Available 4ms
+     → expected true to be false // Object.is equality
+ ✓ src/catalog.test.ts (13 tests) 3ms
+ ❯ src/timeUtils.test.ts (3 tests | 2 failed) 5ms
+   × parseTimeInput > R1 a time with 75 minutes ("12:75") is rejected, not read as 13:15 3ms
+     → expected 795 to be null
+   × parseTimeInput > R1 hours outside 00-23 ("25:00", "-1:00") are rejected 0ms
+     → expected 1500 to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > canBook - SIS 05 regression test for risk R2 > R2 a malformed booking 700-600 (end before start) does not let 620-680 through as Available
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/booking.test.ts:121:80
+    119| describe('canBook - SIS 05 regression test for risk R2', () => {
+    120|   test('R2 a malformed booking 700-600 (end before start) does not let…
+    121|     expect(canBook(input(620, 680, { bookings: [{ start: 700, end: 600…
+       |                                                                                ^
+    122|   });
+    123| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/timeUtils.test.ts > parseTimeInput > R1 a time with 75 minutes ("12:75") is rejected, not read as 13:15
+AssertionError: expected 795 to be null
+
+- Expected: 
+null
+
++ Received: 
+795
+
+ ❯ src/timeUtils.test.ts:7:37
+      5| describe('parseTimeInput', () => {
+      6|   test('R1 a time with 75 minutes ("12:75") is rejected, not read as 1…
+      7|     expect(parseTimeInput('12:75')).toBeNull();
+       |                                     ^
+      8|   });
+      9|   test('R1 hours outside 00-23 ("25:00", "-1:00") are rejected', () =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/timeUtils.test.ts > parseTimeInput > R1 hours outside 00-23 ("25:00", "-1:00") are rejected
+AssertionError: expected 1500 to be null
+
+- Expected: 
+null
+
++ Received: 
+1500
+
+ ❯ src/timeUtils.test.ts:10:37
+      8|   });
+      9|   test('R1 hours outside 00-23 ("25:00", "-1:00") are rejected', () =>…
+     10|     expect(parseTimeInput('25:00')).toBeNull();
+       |                                     ^
+     11|     expect(parseTimeInput('-1:00')).toBeNull();
+     12|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 47 passed (50)
+   Start at  19:42:25
+   Duration  688ms (transform 88ms, setup 0ms, collect 158ms, tests 18ms, environment 1ms, prepare 608ms)
+

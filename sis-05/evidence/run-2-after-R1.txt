@@ -1,0 +1,36 @@
+
+ RUN  v2.1.9 C:/Users/sulta/se-practice/sis-05/project
+
+ ✓ src/catalog.test.ts (13 tests) 3ms
+ ✓ src/timeUtils.test.ts (3 tests) 1ms
+ ✓ src/filter.test.ts (7 tests) 3ms
+ ❯ src/booking.test.ts (27 tests | 1 failed) 8ms
+   × canBook - SIS 05 regression test for risk R2 > R2 a malformed booking 700-600 (end before start) does not let 620-680 through as Available 5ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > canBook - SIS 05 regression test for risk R2 > R2 a malformed booking 700-600 (end before start) does not let 620-680 through as Available
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/booking.test.ts:121:80
+    119| describe('canBook - SIS 05 regression test for risk R2', () => {
+    120|   test('R2 a malformed booking 700-600 (end before start) does not let…
+    121|     expect(canBook(input(620, 680, { bookings: [{ start: 700, end: 600…
+       |                                                                                ^
+    122|   });
+    123| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 49 passed (50)
+   Start at  19:42:28
+   Duration  483ms (transform 98ms, setup 0ms, collect 176ms, tests 15ms, environment 1ms, prepare 552ms)
+

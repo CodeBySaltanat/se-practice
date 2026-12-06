@@ -1,0 +1,62 @@
+# sis-05/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "sis-05"            # do not edit
+
+student:
+  name: Sultanakhmet Saltanat
+  student_id: 24B032036
+  group: Monday 16:00-19:00
+  github: CodeBySaltanat
+
+assistant:
+  tool: "Claude (web)"
+  model: "Claude Sonnet 5.5"
+
+project:
+  name: "Smart Campus Room Availability Checker"
+  language: typescript
+  origin: smart-campus
+  baseline_commit: 25b0825
+
+counts:
+  findings: 7
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: applied
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: 40e6728
+  known_fails: []
+
+review_findings:
+  - "R2: src/booking.ts canBook let 620-680 through against a booking 700-600; test R2 failed before the fix - confirmed"
+  - "R1: src/lib/timeUtils.ts parseTimeInput read 12:75 as 795 and 25:00 as 1500; R1 tests failed before the fix - confirmed"
+  - "D1/R3: upgrading vite and vitest first was rejected - major versions, and AGENTS.md forbids unreviewed dependency changes"
+  - "C2: 24:00 in RoomChecker.tsx time inputs was not tried in a browser - plausible only"
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
