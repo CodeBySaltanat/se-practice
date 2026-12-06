@@ -1,0 +1,33 @@
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+C:\Users\sulta\se-practice\week-12\app\src\components\RoomChecker.tsx
+  14:10  error  'minutesToLabel' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1574 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.73 kB │ gzip:  0.40 kB
+dist/assets/index-CA-VTWeP.css   11.90 kB │ gzip:  3.20 kB
+dist/assets/index-CVb7p65C.js   151.87 kB │ gzip: 48.72 kB
+✓ built in 1.88s
