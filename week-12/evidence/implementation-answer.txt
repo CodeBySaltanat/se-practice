@@ -1,0 +1,20 @@
+I implemented the contract in week-12/app as three separate parts, reusing the Week 11 rule table so the rules and their order are not written a second time.
+
+Changed or added files:
+1. src/lib/contractData.ts (new) - the fixed data of README 3.1: Room A-101, B1 10:00-11:00 and B2 14:00-15:00, frozen with Object.freeze so no check can change them; DEFAULT_NOW = 09:00.
+2. src/contract/validation.ts (new) - VALIDATION only: parseHHMM (00:00-23:59), parseDuration (digits only, so "abc", "-5", "30.5" and HTML strings are rejected), validateInput. It never decides availability.
+3. src/contract/availability.ts (new) - the AVAILABILITY CALCULATION: checkAvailability({ start, durationMinutes, roomBlocked, now, bookings }) returns { isAvailable, reasonCode, message }. end = start + duration. The decision is availabilityReason from src/booking.ts (unchanged), whose order is the contract's: invalid_time, past_time, too_long, room_blocked, overlap, available. Touching endpoints do not overlap. Deterministic: no clock, no I/O.
+4. src/components/ContractChecker.tsx (new) - the UI DISPLAY: start (time), duration (text field, numeric keyboard), room blocked (no/yes), current time (09:00 by default); shows Available/Unavailable, the message, isAvailable and reasonCode as plain React text (no innerHTML), and B1/B2 read-only. One column on a phone, two from 768 px.
+5. src/App.tsx (changed) - renders ContractChecker instead of the Week 11 RoomChecker. RoomChecker, explain.ts and their tests are left unchanged.
+6. src/contract.test.ts (new) - T1-T8 of README 3.5 on checkAvailability, plus hostile durations, end after 24:00, rule order, and the parsers.
+
+No booking rule was changed. src/booking.ts is not edited.
+
+Tests: I ran them in my own sandbox copy of your Week 11 app, not on your machine: npx vitest run gave 4 files, 89 passed (89), and tsc --noEmit passed. Your own run is the one that counts; please run npx vitest run in week-12/app and keep that output.
+
+Limitations:
+- One day only, no dates; times are whole minutes; the current time is an input, not the clock.
+- An invalid start or current time is reported as invalid_time with its own sentence; the contract has no separate code for it.
+- An end exactly at 24:00 is allowed (rule 1 only forbids "after 24:00"), but a time field cannot show 24:00.
+- npm run lint reports one error that is already in the Week 11 code (an unused import minutesToLabel in src/components/RoomChecker.tsx); I did not touch that file.
+- The dependency warnings from npm install (24 vulnerabilities) are unchanged; no package was added or upgraded.

@@ -1,0 +1,12 @@
+
+ RUN  v2.1.9 C:/Users/sulta/se-practice/week-12/app
+
+ ✓ src/booking.test.ts (27 tests) 3ms
+ ✓ src/availabilityReason.test.ts (10 tests) 31ms
+ ✓ src/explain.test.ts (40 tests) 120ms
+
+ Test Files  3 passed (3)
+      Tests  77 passed (77)
+   Start at  20:00:48
+   Duration  1.50s (transform 113ms, setup 0ms, collect 237ms, tests 154ms, environment 0ms, prepare 510ms)
+

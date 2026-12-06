@@ -1,0 +1,21 @@
+Room A-101 availability check (fictional data),,,
+start,13:00,"HH:MM, the same day",
+durationMinutes,60,"whole minutes, 1-120",
+roomBlocked,no,no / yes,
+now,09:00,"HH:MM, 09:00 in the tests",
+,,,
+isAvailable,TRUE,,
+reasonCode,available,,
+message,Room A-101 is available 13:00-14:00.,,
+,,,
+helper cells (formulas only),,,
+startMin,780,,
+nowMin,540,,
+durationOk,TRUE,,
+endMin,840,,
+overlapWith,,,
+,,,
+"bookings (fixed, read only)",,,
+id,time,startMin,endMin
+B1,10:00-11:00,600,660
+B2,14:00-15:00,840,900
