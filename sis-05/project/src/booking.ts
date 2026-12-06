@@ -1,4 +1,5 @@
-// The booking rules (AC1-AC5), written once as a list of rule objects (Strategy).
+// The booking rules (AC1-AC5, plus the R2 check of the schedule), written once as a list of
+// rule objects (Strategy).
 // canBook asks "does any rule fail?"; unavailableReasons asks "which rules fail?".
 // Both read the same list, so a condition can no longer be changed in one place only.
 
@@ -33,6 +34,13 @@ const RULES: Rule[] = [
     applies: validRange,
     fails: (r) => r.end - r.start > MAX_BOOKING_MINUTES,
     message: `A booking cannot be longer than ${MAX_BOOKING_MINUTES} minutes.`,
+  },
+  {
+    applies: () => true,
+    // risk R2: a booking whose end is not after its start overlaps nothing, so it would
+    // let a booked time through; the schedule cannot be trusted, so refuse.
+    fails: (r) => r.bookings.some((b) => !(Number.isFinite(b.start) && Number.isFinite(b.end) && b.start < b.end)),
+    message: 'The schedule of this room contains an invalid booking.',
   },
   {
     applies: validRange,
