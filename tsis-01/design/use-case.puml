@@ -1,0 +1,20 @@
+@startuml
+' Behaviour: what visitors and the owner do with the site (TSIS 01, CP2)
+left to right direction
+actor Visitor
+actor Owner
+rectangle "Personal website saltanat-dev.free.nf" {
+  usecase "Read about me" as UC1
+  usecase "Switch language (KZ / RU / EN)" as UC2
+  usecase "Browse projects" as UC3
+  usecase "View hobbies gallery" as UC4
+  usecase "Send a message (form -> mail app)" as UC5
+  usecase "Update texts and photos" as UC6
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Owner --> UC6
+@enduml

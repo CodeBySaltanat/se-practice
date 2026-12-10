@@ -112,8 +112,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-10 | this commit | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
-| CP2 Design | | | | |
+| CP1 Requirements | 2026-12-10 | 2c6400a | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
+| CP2 Design | 2026-12-10 | this commit | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -185,29 +185,35 @@ server, so no visitor data is stored.
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home (index.html)
+├── About (about.html)       education · skills · plans
+├── Hobbies (hobbies.html)   dance · drawing gallery · mountains
+├── Projects (projects.html) four project cards
+├── Contact (contact.html)   GitHub · e-mail · form
+└── 404 (404.html)           back to Home
+(every page: header navigation + KZ / RU / EN switch, footer with the privacy note)
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.png` |
+| Mobile | `design/wireframe-mobile.png` |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case or sequence | `design/use-case.puml` (use-case, PlantUML) |
+| Structure | component or class | `design/component.puml` (component, PlantUML) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | six HTML pages share one header, one footer, one stylesheet and two scripts; the texts are not written in the HTML, only keys (`data-i18n="home.title"`) |
+| Navigation | a header menu on every page, the current page marked with `aria-current="page"`; a menu button below 768 px |
+| Language switching | `js/i18n.js` reads the language from `?lang=`, then localStorage, then the browser language, then English; it fills every `data-i18n` element from `i18n/<lang>.js`, sets `<html lang>`, the title and the meta description, and adds `?lang=` to every internal link, so switching keeps the visitor on the same page |
+| Storage | no database; only the chosen language in localStorage; the form sends nothing to a server |
 
 ### 4.4 Design decisions
 
@@ -215,8 +221,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One set of pages plus one dictionary per language | three copies of every page (`/kk/`, `/ru/`, `/en/`) | the texts are kept once and easy to compare across languages; but they are filled by JavaScript, so without JavaScript a visitor sees only the default English |
+| 2 | A contact form that validates in the browser and opens the visitor's mail app (`mailto:`) | a PHP mail script on InfinityFree, or a third-party form service | no data stored, no secrets, works on free hosting (InfinityFree limits sending mail); but the visitor needs a mail app, so the e-mail address is also shown as a fallback |
+| 3 | Mountains drawn as SVG layers, plus my own photos | stock photos from the internet | no licence problems and small files; less photographic than a stock hero |
 
 ### 4.5 Reused components
 
@@ -225,7 +232,8 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| Google Fonts: a serif for headings and a sans-serif for text (the exact families recorded at CP3) | all pages, via `css/style.css` | SIL Open Font License 1.1 |
+| no CSS framework, no JavaScript library | — | — |
 
 ---
 
