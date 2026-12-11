@@ -1,0 +1,44 @@
+diff --git a/week-13/app/src/contract/availability.ts b/week-13/app/src/contract/availability.ts
+index 5ddab48..5dd0572 100644
+--- a/week-13/app/src/contract/availability.ts
++++ b/week-13/app/src/contract/availability.ts
+@@ -36,7 +36,11 @@ export function checkAvailability(req: AvailabilityRequest): AvailabilityResult
+     case 'past_time':
+       return { isAvailable: false, reasonCode, message: 'Choose a start time later than now.' };
+     case 'too_long':
+-      return { isAvailable: false, reasonCode, message: 'A booking can last at most 120 minutes.' };
++      return {
++        isAvailable: false,
++        reasonCode,
++        message: `${input.durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the booking.`,
++      };
+     case 'room_blocked':
+       return { isAvailable: false, reasonCode, message: `${ROOM_NAME} is blocked.` };
+     case 'overlap': {
+diff --git a/week-13/app/src/duration-feedback.test.ts b/week-13/app/src/duration-feedback.test.ts
+new file mode 100644
+index 0000000..1145abb
+--- /dev/null
++++ b/week-13/app/src/duration-feedback.test.ts
+@@ -0,0 +1,21 @@
++// Week 13, Issue #2: the regression test for a 121-minute request (case C3).
++import { describe, expect, test } from 'vitest';
++import { checkAvailability } from '@/contract/availability';
++import { CONTRACT_BOOKINGS } from '@/lib/contractData';
++
++const run = (start: string, durationMinutes: number) =>
++  checkAvailability({ start, durationMinutes, roomBlocked: false, now: '09:00', bookings: CONTRACT_BOOKINGS });
++
++describe('Week 13 - duration feedback', () => {
++  test('C3: 121 minutes is too_long and says the limit', () => {
++    const r = run('11:30', 121);
++    expect(r.reasonCode).toBe('too_long');
++    expect(r.isAvailable).toBe(false);
++    expect(r.message).toContain('121');
++    expect(r.message).toContain('120');
++    expect(r.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the booking.');
++  });
++  test('C2: 120 minutes is still available', () => {
++    expect(run('11:30', 120)).toMatchObject({ isAvailable: true, reasonCode: 'available' });
++  });
++});
