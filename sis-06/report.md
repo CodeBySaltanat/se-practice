@@ -1,8 +1,8 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Sultanakhmet Saltanat
+**Group:**Monday 16:00-19:00
+**Date:** 11.12.2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
