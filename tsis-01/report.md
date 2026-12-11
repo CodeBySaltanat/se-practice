@@ -115,8 +115,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-10 | 2c6400a | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
 | CP2 Design | 2026-12-10 | 22c9963 | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
 | CP3 Prototype | 2026-12-11 | 75e20d8, 9316f97, e63138a | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing; then the clean-up of 5.2 (own photos, AC-01 and AC-04 fixes, README, AGENTS.md, .htaccess) |
-| CP4 Quality | 2026-12-11 | eb9401c, e9ec2bb, aac92b7, the CP4 report commit after it | none | language bug fixed (Exchange 4); Hobbies reorganised, piano, interactive effects; my friend's user test and the hero fix; captions and portrait corrected; 14 automated and manual tests, axe and the W3C validator; the agentic review (Exchange 6) and its fixes; translations, traceability and security in sections 6-8 |
-| CP5 Launch | 2026-12-11 | aac92b7 (released), planned | none | the release uploaded to InfinityFree and checked there (9.2), tag `tsis-01-release`, launch screenshots, the reflection |
+| CP4 Quality | 2026-12-11 | eb9401c, e9ec2bb, aac92b7, 4640701 | none | language bug fixed (Exchange 4); Hobbies reorganised, piano, interactive effects; my friend's user test and the hero fix; captions and portrait corrected; 14 automated and manual tests, axe and the W3C validator; the agentic review (Exchange 6) and its fixes; translations, traceability and security in sections 6-8 |
+| CP5 Launch | 2026-12-11 | aac92b7 (released), this commit, tagged tsis-01-release | none | the release uploaded to InfinityFree and checked there (9.2), tag `tsis-01-release`, launch screenshots, the reflection |
 
 ---
 
@@ -470,7 +470,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | 7 | Finding 6: `aria-label`s and the terminal are hard-coded in English (NFR-07, WCAG 3.1.2) | corrected | the labels must follow the language, but the terminal commands are code and my name is a proper noun | a new `data-i18n-aria` attribute in `js/i18n.js` and 4 new keys in all three files; `whoami`, `cat skills.txt` and my name stay as they are |
 | 8 | Finding 8: content disappears without JavaScript; add a `js` class and a `<noscript>` text (NFR-03) | corrected | the `js` class is right, but a `<noscript>` text would put a visible text outside the dictionaries (NFR-07) | `<html>` gets the class `js` first, `.reveal` is hidden only under `.js`; no `<noscript>` text |
 | 9 | Minor point: Google Fonts send each visitor's IP address to Google although the footer says no data is collected (NFR-04) | accepted | my privacy note must be true | the two fonts are self-hosted in `assets/fonts/` with their OFL licences (`fonts.css`); no request leaves my domain |
-| 10 | Minor point: blur the race number "429" in `peak-4120.jpg` (NFR-04) | rejected | the number is from a public mountaineering event whose result I mention myself; it is not one of my private details in 3.2 and I want the photo as it is | the photo stays unchanged; the decision is recorded in 3.2 by the public details |
+| 10 | Minor point: blur the race number "429" in `peak-4120.jpg` (NFR-04) | rejected | my own reason: it is just my personal number from the mass ascent at the mountaineering camp, and I see no reason to hide it; it is not one of my private details in 3.2 | the photo stays unchanged; the decision is recorded in 3.2 by the public details |
 
 ---
 
@@ -520,3 +520,17 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 <!-- Write your reflection below this line -->
 
+What changed after the first launch request
+Bolt created the first version of my website from a single request. It looked nice, but it wasn’t complete. There was no “Contact” button on the main page, the project cards didn’t indicate which technologies I had used, and the captions for some of the photos were incorrect. The project also included unnecessary files that weren’t needed by the site, and there was an error with language switching. First, I fixed these errors. After that, I asked the ai to modify the “Hobbies” page: to organize it better, add a piano to “My Hobbies,” and make the page more interactive. Now it has a diagram of my mountain peaks, numbers that increase in size, and photos that enlarge when you click on them. As a result, the website no longer looks awkward, and the languages have changed correctly.
+
+What I checked myself
+I discovered a language error on the live website: after I selected the language and reloaded the page, the old language returned. After the fix, I checked it again. I also checked that the 404 page works, that the site always opens via the HTTPS protocol, and that the Kazakh letters look correct. I opened the site in two browsers and ran Lighthouse. The results were 84 for performance, 100 for accessibility, 96 for recommendations, and 100 for SEO. My friend tested the website on her phone and found that my name on the main page had been removed, so I fixed it. The code check revealed another issue: some pages were too wide on a very small screen of 320 pixels. I fixed both problems, so now the visitor’s input isn’t lost in the form.
+
+What did the artificial intelligence get wrong, and what did I decide?
+The AI wrote that my school is located in Almaty, but it’s actually in Kyzylorda, even though I mentioned the exact address with a link. It also wrote captions for the photos that didn’t match the photos themselves. I corrected both issues because only I know these facts about my life. The review also suggested blurring the racing number 429 on my photo from the top. I decided not to blur it out because it’s just my personal number from the mass ascent to the peak, and I see no reason to hide it.
+
+What limitations remain?
+All texts on the website are loaded using JavaScript. This is good because all three languages are stored in one place, but if JavaScript is disabled, the pages remain empty. The performance in Lighthouse is 84 points, which is the lowest of my metrics. I also couldn’t check my HTML code using an online validator because the security of my free hosting blocks it.
+
+What I would like to improve next:
+First, I want to increase performance, for example, by making the photos smaller and lighter. Second, I want to check my HTML code in a different way by uploading the files to a validator instead of giving it a link. Third, I want to add more valuable content to the website and make the interactivity smoother and more unconventional.
