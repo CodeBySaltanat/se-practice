@@ -381,26 +381,68 @@ I checked every changed file. Accepted: my photos and drawings are added under 3
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | debugging |
+| Tool and model | Claude (claude.ai chat), Claude Opus 5.5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | `js/i18n.js` and the whole `site/` of commit e63138a, the steps to reproduce on the deployed site, the expected behaviour from AC-02, AC-03 and FR-03, the constraint to keep the language order |
 
 ### Prompt
 
 ```text
-(paste here)
+Debugging: on my site, when the address contains ?lang=ru and I click KZ, the page switches to Kazakh, but after a reload it shows Russian again, and a link I copy from the address bar still opens in Russian. Expected (AC-02, AC-03, FR-03): the language I click is the one that stays, in the URL and after a reload. Find the cause in js/i18n.js, fix it with the smallest change, keep the order ?lang= > localStorage > browser > English, and tell me how to verify the fix.
+
+[In the same message, in Russian:]
+также мне не нравиится что сайт какой то сухой? я хочу больше интерактивного чего то.
+также про увличение почему сразу рядом с танцами рисование и внизу вместе рисунки. типо мы будто тупо проигнорили сам факт танцев хз странно смотрится организуй лучше. также карточные фокусы убери и вместо него поставь что я играю на пианино.
 ```
 
 ### Response
 
 ```text
-(paste here)
+**The cause.** In `js/i18n.js`, `detect()` reads the language in the order `?lang=` → localStorage → browser → English. A click on KZ calls `setLang('kk', true)`, which saves `kk` in localStorage and rewrites the links, but it never touches the address bar. So the address still says `?lang=ru`; after a reload `fromUrl()` finds `ru` first and wins over the saved `kk`, and a copied link carries the old `ru` too. The order itself is right; the click simply did not update the first source in that order.
+
+**The fix, the smallest change** (only `setLang`, only when the visitor clicks):
+
+~~~js
+if (persist) {
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* private mode */ }
+  // a clicked language must also replace ?lang= in the address
+  if (window.history && window.history.replaceState) {
+    var url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', url.toString());
+  }
+}
+~~~
+
+`replaceState` changes the address without reloading and without adding a history entry, so Back still works as before. The order `?lang=` > localStorage > browser > English is unchanged.
+
+**How to verify it**
+1. Open `about.html?lang=ru`, click KZ: the address must change to `about.html?lang=kk`.
+2. Reload (F5): the page must stay in Kazakh, with `<html lang="kk">` (DevTools → Elements).
+3. Copy the address, open it in a private window: Kazakh.
+4. Click a menu link: the next page opens in Kazakh (AC-03).
+I ran steps 1–2 in a local browser (Playwright): after the click and the reload the URL was `about.html?lang=kk` and `document.documentElement.lang` was `kk`. Repeat them on https://saltanat-dev.free.nf after the upload.
+
+**Your other requests in the same message**
+- *Hobbies looked like dance was ignored.* Hobbies is now four separate sections in a clear order: Kazakh national dance (its own highlighted card with a slowly turning ornament, since there is no dance photo), Drawing (text, then its gallery directly below), Mountain hiking (text, a progress bar "Alatau peaks: 8 of 15", then the photo gallery), and Also.
+- *Card tricks replaced by the piano.* "Also" is now three chips: singing, learning sign language, playing the piano — in all three languages; the card-tricks text is removed.
+- *More interactive.* A new `js/effects.js`, on every page:
+  - three counters at the top of Hobbies that count up: 7 years of Kazakh dance, 11 peaks, 4120 m (the final numbers are in the HTML, so nothing is lost without JavaScript);
+  - sections slide in as they reach the screen (`IntersectionObserver`);
+  - cards lift slightly on hover;
+  - on Home the mountain layers follow the mouse a little (parallax);
+  - a click on any drawing or photo opens it large in a `<dialog>` with its caption; Esc, the Close button or a click outside closes it; it works with the keyboard (the images are now buttons).
+  - With "reduce motion" switched on in the system, all movement is off.
+- New keys in `kk.js`, `ru.js`, `en.js` (118 each, still identical): the counters' labels, the progress label, the gallery hint, the three chips, the lightbox's Close button.
+- Checked locally: no script error; no horizontal scroll at iPhone 13 width (390 px).
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+I repeated the steps on https://saltanat-dev.free.nf: on about.html?lang=ru I clicked KZ, the address changed to ?lang=kk, and after F5 the page stayed in Kazakh, so the fix works. The new Hobbies page works too: the counters count, the photos open on a click and Esc closes them, the piano replaced the card tricks. I found two wrong captions that the AI had guessed in the refactoring step: the "ridge" photo is Karniznyi Peak (4075 m) and the helmet selfie is on the way to Khrishchaty Peak (3950 m); I asked to correct them in the next exchange.
 
 ---
 
@@ -408,26 +450,97 @@ I checked every changed file. Accepted: my photos and drawings are added under 3
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | testing |
+| Tool and model | Claude (claude.ai chat), Claude Opus 5.5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | the whole `site/` of commit eb9401c, AC-01 to AC-06, the nine test categories of the brief, the public URL, my friend's user-test findings and my caption corrections |
 
 ### Prompt
 
 ```text
-(paste here)
+Testing: my site is deployed at https://saltanat-dev.free.nf. Write a test plan of at least 12 tests that traces every acceptance criterion AC-01 to AC-06 and covers navigation, language switching, responsive layout, links, forms, accessibility, browser compatibility, error handling and deployed-site checks; for each test give the steps and the expected result. Run in your environment what can be automated on a local copy of site/ (Playwright), report what you actually observed, and tell me exactly which tests I must run myself on the deployed site, with Lighthouse and the W3C validator.
+
+[In the same message, in Russian:]
+все работает да но там написано на гребне а на самом деле это пик карнизный высота 4075м и также не на подьеме а напиши путь к пику Хрищатого высота 3950м также я хочу поменять фото профиля на это [the new portrait photo attached]
+про друга. сайт открывается. но на кз и на русс мое имя промыпадает или не полностью видно. фотки открываются. а пустая форма не отправляется.
+также про сам сайт добавь еще что нибудь необычное или улудши сайт я не хочу чтобы это просто тупо покрутить и все было??
 ```
 
 ### Response
 
 ```text
-(paste here)
+First the four changes you asked for in the same message, because the tests below were run on the result:
+- Hobbies captions corrected: the "ridge" photo is now "Karniznyi Peak, 4075 m", the helmet selfie "On the way to Khrishchaty Peak, 3950 m" (alt texts too, in all three languages).
+- The new profile photo replaces `assets/img/portrait.jpg` (825 × 1100, 90 KB, no EXIF) and is now also shown as a round photo at the top of Home.
+- Your friend's finding (the name cut off in Kazakh and Russian on a phone) had a real cause: the hero text was `position: absolute` inside a box with a fixed height, so the longer KZ/RU lines pushed the name out at the top. Now the SVG mountains are the absolute background and the text box grows with its content.
+- Something more unusual: (1) a terminal card on Home that "types" `whoami`, `cat skills.txt`, `ls ./security-lab`, `echo $GOAL` with your real skills and goal (the outputs are translated), a nod to cybersecurity; (2) an interactive chart on Hobbies, "My highest summits": four peaks drawn to scale by height (Big Almaty 3680, Khrishchaty 3950, Karniznyi 4075, Peak 28 Panfilov Heroes 4120); a click or Enter shows the name and height in the current language, read out by screen readers (`aria-live`).
+
+## Test plan (14 tests)
+
+| ID | Category | Steps | Expected | Traces |
+| --- | --- | --- | --- | --- |
+| T-01 | navigation | open each of the 5 pages, count the menu links, check the marked one | 5 links on every page, the current page marked `aria-current` | FR-01 |
+| T-02 | language switching | `about.html?lang=en` → click KZ | all texts, title and `<html lang>` Kazakh, no empty text, still on about.html | AC-02 |
+| T-03 | language switching | Hobbies → click RU → menu → Projects | Projects in Russian, URL `?lang=ru` | AC-03 |
+| T-04 | language switching (regression) | `about.html?lang=ru` → KZ → reload | stays `?lang=kk`, Kazakh | AC-02, AC-03 |
+| T-05 | responsive layout | every page at 375 px; press the menu button | no horizontal scroll; the menu opens | AC-06 |
+| T-06 | responsive layout | Home at 1280×800 and on iPhone 13 | name, programme line, Projects and Contact buttons visible without scrolling | AC-01 |
+| T-07 | links | collect every link on every page, request each internal one | no broken internal link; GitHub and mailto present | FR-01, FR-08 |
+| T-08 | forms | Contact in Kazakh: empty submit; invalid e-mail; valid input | 3 Kazakh errors; e-mail error; valid input starts `mailto:` | AC-05 |
+| T-09 | accessibility | axe-core 4.10.2, WCAG 2 A/AA, all 6 pages | 0 violations | NFR-03 |
+| T-10 | browser compatibility | the deployed site in a desktop browser and on a phone | same layout, all features work | NFR-01 |
+| T-11 | error handling | block every `.jpg` request | every image keeps its alt text, layout intact | NFR-03 |
+| T-12 | error handling / deployed-site | open https://saltanat-dev.free.nf/nope.html | our own 404 page, translated, link home | — |
+| T-13 | deployed-site | open `http://saltanat-dev.free.nf` | redirected to `https://`, lock shown | NFR-05 |
+| T-14 | accessibility | Hobbies: Tab to a picture, Enter, then Esc | the picture opens large, Esc closes it | NFR-03 |
+
+Also on the deployed site (yours): **T-15 deployed-site** — Kazakh letters (ә ғ қ ң ө ұ ү һ і) display correctly in all three languages; **T-16 deployed-site** — every image loads on the hosting.
+
+## What I ran (Playwright, Chromium, a local copy of site/ served with `python -m http.server`)
+
+First run — two failures:
+
+~~~
+T-09 FAIL - index: color-contrast(1); about: color-contrast(1); hobbies: color-contrast(1); projects: color-contrast(1); contact: color-contrast(2); 404: color-contrast(1)
+T-11 FAIL - all .jpg requests blocked: images without alt 1, captions still shown, layout intact (no horizontal scroll: true)
+~~~
+
+- T-09: white text on `#c96f85` (the current menu item and the primary button) has a contrast of 3.44:1, below the 4.5:1 of NFR-03. Fixed: a new `--pink-600: #a34b63` (5.6:1) for both.
+- T-11: the counted image was the lightbox's empty `<img src="" alt="">`; an empty `src` is also invalid HTML (the W3C validator flags it). Fixed: the lightbox `<img>` has no `src` until a picture is opened; the test now counts only the page's own images.
+
+Second run, after the fixes — all automated tests pass:
+
+~~~
+T-01 PASS - index: 5 links, current "Home"; about: 5 links, current "About"; hobbies: 5 links, current "Hobbies"; projects: 5 links, current "Projects"; contact: 5 links, current "Contact"
+T-02 PASS - lang=kk, title "Мен туралы — Салтанат Султанахмет", empty texts 0, still on about.html?lang=kk
+T-03 PASS - /projects.html?lang=ru, lang=ru, heading "Проекты"
+T-04 PASS - after the click and a reload: ?lang=kk lang=kk
+T-05 PASS - horizontal scroll on: no page; the menu button opened the navigation: true
+T-06 PASS - desktop 1280x800: {"name":true,"role":true,"proj":true,"contact":true}; iPhone 13 390x844: {"name":true,"role":true,"proj":true,"contact":true}
+T-07 PASS - 8 distinct links; broken internal: none; external: https://github.com/CodeBySaltanat, mailto:s_sultanakhmet@kbtu.kz
+T-08 PASS - empty submit: 3 errors in Kazakh ("Атыңызды енгізіңіз."); invalid e-mail: "Дұрыс электрондық пошта мекенжайын енгізіңіз."; valid input: mailto request mailto:s_sultanakhmet@kbtu.kz?subject=%D0%A5%D0%B0%D0%B1%D0%
+T-09 PASS - index: 0 violations; about: 0 violations; hobbies: 0 violations; projects: 0 violations; contact: 0 violations; 404: 0 violations
+T-11 PASS - all .jpg requests blocked: images without alt 0, captions still shown, layout intact (no horizontal scroll: true)
+T-14 PASS - Enter on the first picture opened the dialog: true; Escape closed it: true
+page errors: none
+~~~
+
+## What I could not run, and you must run on https://saltanat-dev.free.nf (after uploading this version)
+
+My sandbox cannot reach your host, so these are yours, and only your observations count:
+1. **T-10** Open the site in a desktop browser and on your phone; switch languages, open a photo, open the menu. Note both browsers by name.
+2. **T-12** Open `https://saltanat-dev.free.nf/nope.html` → your 404 page?
+3. **T-13** Type `http://saltanat-dev.free.nf` → does it end on `https://` with the lock?
+4. **T-15 / T-16** Kazakh letters and every image on the hosting, in all three languages.
+5. **Lighthouse**: Chrome or Edge → F12 → Lighthouse → Mode "Navigation", Device "Mobile", all categories → Analyze, on the Home page. Write down the four scores (Performance, Accessibility, Best Practices, SEO).
+6. **W3C validator**: open `https://validator.w3.org/nu/?doc=https://saltanat-dev.free.nf/` and also `...free.nf/hobbies.html`; copy the summary (errors / warnings).
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+I agree with the test plan and the results. I ran the deployed-site tests myself: T-10 in Microsoft Edge on my laptop and in Google Chrome on my phone, T-12 (the 404 page), T-13 (the HTTPS redirect), T-15 (the Kazakh letters) and T-16 (the images) all worked; I also ran Lighthouse (84 / 100 / 96 / 100) and the online W3C validator, which only saw InfinityFree's bot-check page instead of my site. The AI's own runs found two real defects, the colour contrast and the empty lightbox image, and they were fixed before I accepted the tests. I would still improve the implementation of the site, but this version is good enough for the release.
 
 ---
 
@@ -435,23 +548,83 @@ I checked every changed file. Accepted: my photos and drawings are added under 3
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | review |
+| Tool and model | Claude (claude.ai), a new chat used as the reviewing agent, Claude Opus 5.5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | `site-review.zip` (the whole `site/` of commit e9ec2bb), FR-01, FR-02, FR-03, FR-08, NFR-03 to NFR-07 in the prompt, read-only |
 
 ### Prompt
 
 ```text
-(paste here)
+Act as a code reviewer for my personal website (attached: site/). Review it against my requirements: FR-01 five pages with the same navigation; FR-02/FR-03 a KZ/RU/EN switch that keeps the page and the chosen language; FR-08 a contact form validated in the browser that opens a mailto: link and stores nothing; NFR-03 accessibility (WCAG 2 AA, keyboard, alt texts); NFR-04 privacy (no student ID, phone, address, grades, personal e-mail); NFR-05 security (HTTPS only, no secrets, no innerHTML with user input); NFR-06 performance (images under 300 KB, no external JS libraries); NFR-07 maintainability (all texts only in i18n/kk.js, ru.js, en.js with identical keys). Read the files only; do not rewrite the site. List at most 8 findings, each with the file and line, the requirement it concerns, why it matters, and a concrete suggested change. Say which findings you are unsure about.
+
+[attached: site-review.zip — tsis-01/site of commit e9ec2bb]
 ```
 
 ### Response
 
 ```text
-(paste here)
+I'll unpack the site and read through every file against your requirements.
+
+I found 8 issues. The two most important: the contact form erases the visitor's message even when no mail app opens, and its error messages aren't connected to their fields for screen readers.
+
+To check things I extracted the site, compared the three dictionaries with a script, opened the pages in a headless browser at 320 and 375 px, measured colour contrast and looked at every image. I did not change any files.
+
+**What passes:**
+- **FR-01:** all five pages have the same navigation, with `aria-current` on the current page.
+- **FR-02/FR-03:** after clicking KZ, `<html lang>` becomes `kk` and every menu link carries `?lang=kk`.
+- **NFR-05:** no `innerHTML`, no secrets, and the HTTPS redirect is in place.
+- **NFR-06:** the largest image (ridge.jpg) is 162 KB, there is no image metadata, and there are no JS libraries.
+- **NFR-07:** each dictionary has the same 127 keys.
+- **NFR-04:** I saw no ID, phone, address, grades or Gmail anywhere.
+
+### Findings, most serious first
+
+**1. The form erases the message even when no mail app opens.** `js/contact.js`, lines 68–73 (FR-08)
+- **Why it matters:** `form.reset()` runs right after the `mailto:` link is triggered, and I confirmed in the browser that the fields are cleared. On a computer with no mail app set up (common on lab and office PCs), nothing opens and the visitor's text is gone.
+- **Change:** remove `form.reset()`. After the link is triggered, show a short translated note such as "If no mail app opened, write to s_sultanakhmet@kbtu.kz".
+
+**2. Error messages aren't connected to their fields.** `contact.html`, lines 47/48, 52/53 and 57/58 (NFR-03: WCAG 1.3.1, 3.3.1, 4.1.3)
+- **Why it matters:** the errors appear and focus jumps to the first wrong field, but that field has no `aria-describedby`. A screen reader says "invalid" without saying what is wrong.
+- **Change:** add `aria-describedby="name-error"` (and the same for email and message) plus `aria-required="true"` on the three fields. Optionally add `role="alert"` to the error paragraphs.
+
+**3. Some animations never stop and can't be paused.** `style.css`, line 202 (mountain drift), line 489 (spinning ornament) and line 533 (blinking cursor) (NFR-03: WCAG 2.2.2, level A)
+- **Why it matters:** the "reduce motion" setting is respected, but the rule also covers everyone else. Movement that starts by itself and lasts longer than 5 seconds needs a way to pause it, and that includes decorative movement.
+- **Change:** limit each animation so it stops within 5 seconds (for example `animation-iteration-count: 2` for the cursor, and the ornament spinning once), or add a pause button.
+- **I'm unsure about this one:** some graders treat slow decorative movement leniently.
+
+**4. Field and button outlines are too faint.** `style.css`, line 379 (input borders) and line 155 (language buttons) (NFR-03: WCAG 1.4.11)
+- **Why it matters:** the colour `#a9cbe6` has a contrast of 1.7:1 against white, and AA requires 3:1. The input background is also almost the same as the card behind it, so the border is the only thing that shows where a field is.
+- **Change:** use a darker border for inputs, such as `--blue-700` or about `#6f93b3` (roughly 3.2:1).
+
+**5. Some pages scroll sideways at 320 px.** `style.css`, lines 316–317 and 461 (grid columns), and lines 373–382 (inputs) (NFR-03: WCAG 1.4.10)
+- **Why it matters:** at 320 px wide, Contact is 352 px wide in all three languages and Home is 351 px in Kazakh. A `1fr` column can't get narrower than its widest content, and the inputs have a fixed natural width.
+- **Change:** use `grid-template-columns: minmax(0, 1fr)`, add `width: 100%; min-width: 0` to the inputs, and `overflow-wrap: anywhere` to `h1`/`h2`.
+- **Partly unsure:** Hobbies in Kazakh also overflowed at 375 px because of the long word "Қызығушылықтарым" (379 px). My test browser couldn't load your Google font and used a wider fallback, so on the live site it may fit.
+
+**6. Some text is written directly in the HTML instead of the dictionaries.** Lines 19 and 28 on every page (`aria-label="Main navigation"`, `"Language"`), `index.html` lines 93 and 95 (`aria-label="whoami"` and the terminal lines), `hobbies.html` line 41 (`aria-label="Numbers"`), and `<title>` on line 7 of every page (NFR-07, and NFR-03 WCAG 3.1.2)
+- **Why it matters:** when the page is in Kazakh, screen readers read these labels in English under `lang="kk"`, and they can't be translated.
+- **Change:** add support for a `data-i18n-aria-label` attribute in `js/i18n.js` (the same pattern as `data-i18n-alt`), and add `nav.label`, `lang.label`, `hobbies.statsLabel` and similar keys to all three files.
+- **Judgement call:** I'd leave the terminal commands (`whoami`, `cat skills.txt`) and your name as they are, since they're code and a proper noun. It's worth noting in your report why you kept them.
+
+**7. The 404 page can break on deeper broken links.** `404.html`, lines 10–11, 18–25 and 51–56, used through `.htaccess` line 7 (FR-01/FR-02)
+- **Why it matters:** Apache shows the 404 page at whatever address was missing. For an address like `/projects/old`, the relative links `style.css`, `js/i18n.js` and `index.html` point to `/projects/…`. The page then has no styles and no text, because all of its text comes from JavaScript.
+- **Change:** in `404.html` only, start every link with `/` (`/style.css`, `/i18n/en.js`, `/index.html`), or add `<base href="/">`.
+- **I'm unsure about this one:** I couldn't test it on InfinityFree, which may show its own error page.
+
+**8. Content disappears without JavaScript.** `style.css`, line 475 (`.reveal { opacity: 0 }`), with `js/effects.js` lines 9–19 (NFR-03 robustness)
+- **Why it matters:** the CSS hides these sections and only JavaScript reveals them. If `effects.js` fails to load, the cards, the terminal and every Hobbies section stay invisible. With JavaScript off, every page is blank, including the menu links.
+- **Change:** have `i18n.js` add a `js` class to `<html>` as soon as it runs, and change the rule to `.js .reveal { opacity: 0 }`. Add a `<noscript>` line saying the site needs JavaScript.
+- **Judgement call:** putting fallback text in the HTML would break your rule that all texts live only in the dictionaries.
+
+### Minor points (not counted in the 8)
+- Every page loads Google Fonts, so Google receives each visitor's IP address, while the footer says the site collects no data. Hosting the two fonts yourself (their licence allows it) would make that claim fully true.
+- In `peak-4120.jpg` the race number "429" is readable. It isn't on your NFR-04 list, but it could link you to a public results list.
+- Adding an HSTS header to `.htaccess` would strengthen NFR-05.
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+I checked every finding before deciding (the decisions with their evidence are in report.md 8.3). Accepted: 1 (the form erased the message; I saw form.reset() in contact.js), 2 (error messages not linked to the fields), 4 (border contrast 1.7:1), 5 (sideways scroll at 320 px, which my own tests missed because they used only 375 px), 7 (relative paths in 404.html) and the minor point about Google Fonts (my privacy note must be true, so the fonts are now self-hosted). Corrected: 3 (instead of a pause button the decorative animations now stop within 5 seconds), 6 (the aria-labels are translated, but the terminal commands and my name stay as they are) and 8 (the js class, but no noscript text outside the dictionaries). Rejected: blurring the race number 429 on my summit photo, because it comes from a public event that I mention myself. After the fixes the automated tests, axe and the W3C validator on the files were run again: all pass, 0 errors.

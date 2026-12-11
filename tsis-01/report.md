@@ -95,14 +95,14 @@ At least one criterion per story, in Given / When / Then:
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Page skeleton, header navigation, footer with privacy note | FR-01, FR-09, US-01 | must | 1 | done (CP3) |
-| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | done (CP3); one bug open, see CP4 |
+| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | done (CP3); the ?lang= bug fixed in CP4 (Exchange 4) |
 | Home and About content | FR-04, FR-05, US-01 | must | 1 | done (CP3) |
 | Contact page with validation | FR-08, US-05, NFR-05 | must | 1 | done (CP3) |
 | Responsive layout and mobile menu | NFR-01, US-06 | must | 1 | done (CP3) |
 | Projects cards | FR-07, US-04 | must | 2 | done (CP3 clean-up) |
 | Hobbies with compressed own photos and drawings | FR-06, NFR-06 | should | 2 | done (CP3 clean-up) |
 | Pastel glass style, misty mountain hero, gentle animations | NFR-02 | should | 2 | done (CP3) |
-| Accessibility and performance pass (Lighthouse) | NFR-03, NFR-06 | must | 2 | planned (CP4) |
+| Accessibility and performance pass (Lighthouse) | NFR-03, NFR-06 | must | 2 | done (CP4): axe 0 violations, Lighthouse 84 / 100 / 96 / 100 |
 | 404 page | NFR-02 | could | 2 | done (CP3) |
 
 ### 2.5 Checkpoints
@@ -114,9 +114,9 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-10 | 2c6400a | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
 | CP2 Design | 2026-12-10 | 22c9963 | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
-| CP3 Prototype | 2026-12-11 | 75e20d8, 9316f97, the clean-up commit after 9316f97 | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing; then the clean-up of 5.2 (own photos, AC-01 and AC-04 fixes, README, AGENTS.md, .htaccess) |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP3 Prototype | 2026-12-11 | 75e20d8, 9316f97, e63138a | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing; then the clean-up of 5.2 (own photos, AC-01 and AC-04 fixes, README, AGENTS.md, .htaccess) |
+| CP4 Quality | 2026-12-11 | eb9401c, e9ec2bb, aac92b7, the CP4 report commit after it | none | language bug fixed (Exchange 4); Hobbies reorganised, piano, interactive effects; my friend's user test and the hero fix; captions and portrait corrected; 14 automated and manual tests, axe and the W3C validator; the agentic review (Exchange 6) and its fixes; translations, traceability and security in sections 6-8 |
+| CP5 Launch | 2026-12-11 | aac92b7 (released), planned | none | the release uploaded to InfinityFree and checked there (9.2), tag `tsis-01-release`, launch screenshots, the reflection |
 
 ---
 
@@ -138,7 +138,7 @@ language version exists (`n/a` for an image without text).
 | Four mountain photos (Big Almaty Peak 3680 m with the flag, the ridge, the selfie in a helmet, Peak 28 Panfilov Heroes 4120 m) | n/a | n/a | n/a | my own photos from my hikes, all taken on my phone: the selfie by me, the summit photos by a friend; owner: me | I publish them myself; my friend agreed to the publication; the other climbers in the selfie are tiny and unrecognisable; metadata removed |
 | Three drawings (pencil, watercolour, marker) | n/a | n/a | n/a | drawn by me; owner: me | my own work; drawings of existing characters are labelled "fan art" |
 | Mountain hero illustration (SVG layers) | n/a | n/a | n/a | drawn in code for this site; owner: me | my own work |
-| Fonts | n/a | n/a | n/a | Google Fonts | SIL Open Font License 1.1 |
+| Fonts Cormorant Garamond and Manrope | n/a | n/a | n/a | Google Fonts, self-hosted since CP4 from the @fontsource npm packages (`assets/fonts/`) | SIL Open Font License 1.1 (licence files in `assets/fonts/`) |
 | Link to GitHub (github.com/CodeBySaltanat) | yes | yes | yes | my own account | my own profile |
 
 ### 3.2 Personal details
@@ -232,7 +232,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| Google Fonts: a serif for headings and a sans-serif for text (the exact families recorded at CP3) | all pages, via `css/style.css` | SIL Open Font License 1.1 |
+| Cormorant Garamond (headings) and Manrope (text), from Google Fonts; since CP4 self-hosted from the @fontsource packages in `assets/fonts/` | all pages, via `fonts.css` | SIL Open Font License 1.1 |
 | no CSS framework, no JavaScript library | — | — |
 
 ---
@@ -286,23 +286,25 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Menu item Home | navigation | Басты бет | Главная | Home |
+| Menu item Hobbies | navigation | Қызығушылықтарым | Увлечения | Hobbies |
+| Home button to the contact page | button | Байланысу | Связаться | Contact me |
+| Contact form button | button | Жіберу | Отправить | Send |
+| Error for an invalid e-mail | validation | Дұрыс электрондық пошта мекенжайын енгізіңіз. | Пожалуйста, введите корректный адрес почты. | Please enter a valid e-mail address. |
+| Error for an empty name | validation | Атыңызды енгізіңіз. | Пожалуйста, введите ваше имя. | Please enter your name. |
+| Page title of Home | metadata | Салтанат Султанахмет — Басты бет | Салтанат Султанахмет — Главная | Saltanat Sultanakhmet — Home |
+| Page title of About | metadata | Мен туралы — Салтанат Султанахмет | Обо мне — Салтанат Султанахмет | About — Saltanat Sultanakhmet |
+| Dance text | content | 7 жылдан бері билеймін және тобымның солистімін. | Танцую 7 лет, солистка своего коллектива. | I have been dancing for 7 years and I am a soloist of my group. |
+| Photo caption | content | Карнизный шыңы, 4075 м | Пик Карнизный, 4075 м | Karniznyi Peak, 4075 m |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Kazakh and Russian are my own languages. The first texts were written by Bolt.new and later keys by Claude; I read every page in all three languages on the deployed site and compared them with English. Corrected: «кенес» → «кенеп» (canvas) and «карточка фокустары» → «карта фокустары» (Exchange 3), the captions of two photos (Exchange 5) and the card tricks replaced by the piano (Exchange 4). All 132 keys exist in all three files (checked by a script and by the review) |
+| How the switch keeps the visitor on the same page | the KZ / RU / EN buttons only call `setLang()` in `js/i18n.js`: the texts change in place, the URL's `?lang=` is replaced with `history.replaceState`, localStorage keeps the choice, and every internal link gets `?lang=`; tests T-02, T-03, T-04 |
+| `lang` attribute per language | `js/i18n.js` sets `<html lang="kk">`, `lang="ru"` or `lang="en"` with the texts, together with the translated `<title>`, meta description and `aria-label`s; checked in T-02 and T-04 |
+| UTF-8 and Kazakh letters checked on the deployed site | every page has `<meta charset="UTF-8">` and the files are saved as UTF-8; on https://saltanat-dev.free.nf the letters ә ғ қ ң ө ұ ү һ і show correctly in Microsoft Edge and in Google Chrome on Android (T-15) |
 
 ---
 
@@ -314,12 +316,12 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-04, US-01 | T-06 | PASS |
+| AC-02 | FR-02, US-02 | T-02, T-04, T-15 | PASS |
+| AC-03 | FR-03, US-03 | T-03, T-04 | PASS |
+| AC-04 | FR-07, US-04 | T-17 | PASS |
+| AC-05 | FR-08, US-05, NFR-05 | T-08 | PASS |
+| AC-06 | NFR-01, US-06 | T-05, T-10 | PASS |
 
 ### 7.2 Executed tests
 
@@ -329,18 +331,23 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | open each of the 5 pages, count the menu links, check the marked one | 5 links on every page, the current page marked aria-current | 5 links on every page, the current page marked | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-02 | language switching | about.html?lang=en, click KZ | texts, title and html lang in Kazakh, no empty text, still on about.html | lang=kk, title "Мен туралы — Салтанат Султанахмет", 0 empty texts, URL about.html?lang=kk | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-03 | language switching | Hobbies, click RU, then Projects in the menu | Projects in Russian, URL ?lang=ru | /projects.html?lang=ru, lang=ru, heading "Проекты" | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-04 | language switching (regression of the CP4 bug) | about.html?lang=ru, click KZ, reload | stays ?lang=kk and Kazakh | first seen FAIL on the deployed site (Russian came back); after the fix ?lang=kk, lang=kk locally and on the deployed site | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server; deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-05 | responsive layout | 6 pages x 3 languages at 320 and 375 px; press the menu button | no horizontal scroll; the menu opens | no horizontal scroll on any page (the review had found 320 px overflow on Contact and on Home in Kazakh; fixed); the menu opened | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-06 | responsive layout | Home at 1280x800 and on iPhone 13 (390x844) | name, programme line, Projects and Contact buttons visible without scrolling | all four visible on both | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-07 | links | collect every link on every page and request each internal one | no broken internal link; GitHub and mailto present | 13 distinct links, none broken; github.com/CodeBySaltanat and mailto:s_sultanakhmet@kbtu.kz | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-08 | forms | Contact in Kazakh: empty submit; invalid e-mail; valid input | 3 Kazakh errors; an e-mail error; valid input opens mailto: and keeps the text | 3 errors in Kazakh, e-mail error, mailto: request started, the message kept and the fallback note shown | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-09 | accessibility | axe-core 4.10.2, WCAG 2 A/AA, all 6 pages | 0 violations | first run: color-contrast on every page (3.44:1); after the fix 0 violations on all 6 pages | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-10 | browser compatibility | switch languages, open a photo, open the menu on a laptop and on a phone | same layout, everything works | everything works in Microsoft Edge on my laptop and in Google Chrome on my Android phone | PASS | deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-11 | error handling | block every .jpg request on Hobbies | every image keeps its alt text, layout intact | first run FAIL (an empty lightbox img); after the fix 0 images without alt, captions shown, no horizontal scroll | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-12 | error handling (deployed-site) | open https://saltanat-dev.free.nf/nope.html | our own 404 page with a link home | the site's own "404 — page not found" page with "Back to the home page" | PASS | deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-13 | deployed-site | type http://saltanat-dev.free.nf | redirected to https:// with the lock | the address ends on https:// with the lock | PASS | deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-14 | accessibility | Hobbies: Tab to a picture, Enter, then Esc | the picture opens large; Esc closes it | Enter opened the dialog, Escape closed it | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
+| T-15 | deployed-site / language switching | read the pages in KZ, RU, EN on the hosting | Kazakh letters ә ғ қ ң ө ұ ү һ і and Cyrillic correct | all letters correct in all three languages | PASS | deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-16 | deployed-site | open every page on the hosting and look at every image and font | every image and style loads | every image loads | PASS | deployed site, Microsoft Edge (laptop) and Google Chrome (Android phone) |
+| T-17 | navigation / content (AC-04) | open Projects in each language | 4 cards, each with course, individual or team, technologies | 4 cards, each with Technologies and My role lines | PASS | local copy, Playwright 1.x Chromium (Linux), python -m http.server |
 
 ### 7.3 Automated checks
 
@@ -348,10 +355,58 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Playwright test script (`evidence/playwright-tests.cjs`) | T-01 to T-09, T-11, T-14, T-17 on a local copy, Chromium | run 1: 2 FAIL (T-09, T-11), both fixed; final run: 12 PASS, 0 page errors (`evidence/test-run-*.txt`) |
+| axe-core 4.10.2 (inside the script, T-09) | WCAG 2 A and AA on all 6 pages | run 1: color-contrast 3.44:1 on every page; final: 0 violations |
+| W3C Nu HTML Checker, online, on the deployed URL | https://saltanat-dev.free.nf/ and /hobbies.html | not usable: InfinityFree answered the validator with its anti-bot page (`<html><body><script src="/aes.js">`), so it validated that page, not mine: 3 errors (no doctype, no charset, no title) and 2 warnings, all about the host's page — a hosting limitation (9.1) |
+| W3C Nu HTML Checker (vnu-jar 24.10.17), run on the files | all 6 pages, `style.css`, `fonts.css` | first run: 1 error (`<img>` without `src` in the lightbox), fixed with `src="data:,"`; final: 0 errors, 26 info warnings ("Empty heading", "Section lacks heading") because the headings are filled by JavaScript from the dictionaries (design decision 1) |
+| Lighthouse (Microsoft Edge DevTools, mobile, Home, deployed, 18:36) | performance, accessibility, best practices, SEO | 84 / 100 / 96 / 100; note from Lighthouse: the test URL was redirected to `index.html?lang=en&i=1` (InfinityFree's bot check) |
 
 ```text
-(paste here)
+Lighthouse, https://saltanat-dev.free.nf/index.html?lang=en, mobile, 2026-12-11 18:36:
+Performance 84 · Accessibility 100 · Best Practices 96 · SEO 100
+
+W3C Nu HTML Checker (vnu-jar 24.10.17) on site/*.html, style.css, fonts.css — final run:
+"site/404.html":37.7-37.58: info warning: Empty heading.
+"site/about.html":36.5-36.61: info warning: Empty heading.
+"site/about.html":46.11-46.43: info warning: Empty heading.
+"site/about.html":54.11-54.49: info warning: Empty heading.
+"site/about.html":58.11-58.46: info warning: Empty heading.
+"site/about.html":62.11-62.45: info warning: Empty heading.
+"site/contact.html":36.5-36.63: info warning: Empty heading.
+"site/contact.html":41.9-41.44: info warning: Empty heading.
+"site/contact.html":65.9-65.39: info warning: Empty heading.
+"site/contact.html":67.9-67.43: info warning: Empty heading.
+"site/hobbies.html":36.5-36.63: info warning: Empty heading.
+"site/hobbies.html":51.11-51.63: info warning: Empty heading.
+"site/hobbies.html":59.9-59.65: info warning: Empty heading.
+"site/hobbies.html":81.9-81.59: info warning: Empty heading.
+"site/hobbies.html":86.11-86.38: info warning: Empty heading.
+"site/hobbies.html":121.9-121.59: info warning: Empty heading.
+"site/index.html":78.9-78.41: info warning: Empty heading.
+"site/index.html":82.9-82.41: info warning: Empty heading.
+"site/index.html":86.9-86.41: info warning: Empty heading.
+"site/index.html":76.5-76.67: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+"site/index.html":96.5-96.64: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+"site/projects.html":36.5-36.64: info warning: Empty heading.
+"site/projects.html":41.9-41.41: info warning: Empty heading.
+"site/projects.html":47.9-47.41: info warning: Empty heading.
+"site/projects.html":53.9-53.41: info warning: Empty heading.
+"site/projects.html":59.9-59.41: info warning: Empty heading.
+
+Playwright + axe-core, final run (evidence/test-run-3-final.txt):
+T-01 PASS - index: 5 links, current "Home"; about: 5 links, current "About"; hobbies: 5 links, current "Hobbies"; projects: 5 links, current "Projects"; contact: 5 links, current "Contact"
+T-02 PASS - lang=kk, title "Мен туралы — Салтанат Султанахмет", empty texts 0, still on about.html?lang=kk
+T-03 PASS - /projects.html?lang=ru, lang=ru, heading "Проекты"
+T-04 PASS - after the click and a reload: ?lang=kk lang=kk
+T-05 PASS - 6 pages x 3 languages at 320 and 375 px, horizontal scroll on: no page; the menu button opened the navigation: true
+T-06 PASS - desktop 1280x800: {"name":true,"role":true,"proj":true,"contact":true}; iPhone 13 390x844: {"name":true,"role":true,"proj":true,"contact":true}
+T-07 PASS - 13 distinct links; broken internal: none; external: https://github.com/CodeBySaltanat, mailto:s_sultanakhmet@kbtu.kz
+T-08 PASS - empty submit: 3 errors in Kazakh ("Атыңызды енгізіңіз."); invalid e-mail: "Дұрыс электрондық пошта мекенжайын енгізіңіз."; valid input: mailto request mailto:s_sultanakhmet@kbtu.kz?subject=%D0%A5%D0%B0%D0%B1%D0%; after it the message is kept ("Hello") and the note says "Пошта қолданбасы ашылмаса, s_sultanakhmet@kbtu.kz мекенжайына жазыңыз."
+T-09 PASS - index: 0 violations; about: 0 violations; hobbies: 0 violations; projects: 0 violations; contact: 0 violations; 404: 0 violations
+T-11 PASS - all .jpg requests blocked: images without alt 0, captions still shown, layout intact (no horizontal scroll: true)
+T-14 PASS - Enter on the first picture opened the dialog: true; Escape closed it: true
+T-17 PASS - kk: 4 cards, 4 with technologies and role; ru: 4 cards, 4 with technologies and role; en: 4 cards, 4 with technologies and role
+page errors: none
 ```
 
 ### 7.4 Manual user test
@@ -360,18 +415,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| a friend, on her Android phone (Chrome), on the deployed site | opened the site, switched KZ / RU / EN, opened the photos on Hobbies, sent the contact form empty | in Kazakh and Russian my name on the Home screen was cut off at the top (`evidence/user-test-name-cut-kk-phone.jpg`); the photos opened; the empty form was not sent and showed three errors (`evidence/user-test-contact-form-phone.jpg`) | the hero text no longer sits absolutely inside a fixed-height box: the SVG became the background and the text box grows with its content (commit e9ec2bb); T-06 checks it at phone width |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | done | free SSL certificate issued on InfinityFree; `.htaccess` redirects HTTP to HTTPS (T-13 PASS) and sends HSTS when the host allows headers |
+| Input validation | done | `js/contact.js` checks name, e-mail (pattern) and message before anything happens; messages in the current language, linked with `aria-describedby` (T-08); nothing is stored or sent to a server; every text is inserted with `textContent`, there is no `innerHTML` in `site/` |
+| Secret handling | done | the site has no API, no key and no backend; no credentials of InfinityFree, GitHub or e-mail anywhere in `tsis-01/`; the checker's W2 found no key-like string |
+| Authentication (`none`, or the threat model) | none | the site holds only public information, so there is nothing to protect behind a login |
+| Graceful failure | done | a missing image keeps its alt text and caption (T-11); our own 404 page with absolute paths (T-12); the form keeps the text and shows the address if no mail app opens (T-08); without JavaScript the content is no longer hidden (the `.js` class) |
+| Backup of source files | done | the source is in git on GitHub (branch `tsis-01`, tag `tsis-01-release`); `site-upload.zip` of each release; InfinityFree is only a copy |
 
 ---
 
@@ -383,18 +438,21 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | every implementation prompt named the FR, NFR and AC it served (e.g. Exchange 4: AC-02, AC-03, FR-03; Exchange 5: AC-01 to AC-06; Exchange 6: FR-01, FR-02/03, FR-08, NFR-03 to NFR-07) |
+| Repository map | the Bolt prompt listed the files to create (pages, `i18n/*.js`, `js/i18n.js`); later prompts named the file to change (`js/i18n.js`), and `site/README.md` plus `site/AGENTS.md` describe the file map for any assistant |
+| Constraints | static HTML/CSS/JS without a build step, InfinityFree, three languages with identical keys, the privacy rules of 3.2, free tools only, no invented facts — repeated in the prompts and fixed in `AGENTS.md` |
+| Relevant files | the assistant received the whole `site/` (the Bolt zip, then each commit), my own photos, and the reviewer got `site-review.zip` of commit e9ec2bb |
 
 ### 8.2 The agentic review
 
 The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
 security, accessibility and maintainability.
 
+Sent in a new Claude chat (Claude Opus 5.5) with `site-review.zip` (site/ of commit e9ec2bb) attached;
+the full answer is Exchange 6 in `ai-evidence.md`.
+
 ```text
-(paste here)
+Act as a code reviewer for my personal website (attached: site/). Review it against my requirements: FR-01 five pages with the same navigation; FR-02/FR-03 a KZ/RU/EN switch that keeps the page and the chosen language; FR-08 a contact form validated in the browser that opens a mailto: link and stores nothing; NFR-03 accessibility (WCAG 2 AA, keyboard, alt texts); NFR-04 privacy (no student ID, phone, address, grades, personal e-mail); NFR-05 security (HTTPS only, no secrets, no innerHTML with user input); NFR-06 performance (images under 300 KB, no external JS libraries); NFR-07 maintainability (all texts only in i18n/kk.js, ru.js, en.js with identical keys). Read the files only; do not rewrite the site. List at most 8 findings, each with the file and line, the requirement it concerns, why it matters, and a concrete suggested change. Say which findings you are unsure about.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -403,11 +461,16 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Finding 1: `js/contact.js` calls `form.reset()` after `mailto:`, so the message is lost when no mail app opens (FR-08) | accepted | a visitor on a lab PC would lose the text; I reproduced the reset in the browser | `form.reset()` removed, a translated note with the address is shown; T-08 checks that the text is kept (aac92b7) |
+| 2 | Finding 2: the error messages are not linked to their fields (`contact.html`, NFR-03) | accepted | a screen reader said "invalid" without the reason | `aria-describedby` and `aria-required` on the three fields; axe 0 violations (T-09) |
+| 3 | Finding 4: input and language-button borders `#a9cbe6` have 1.7:1 contrast (NFR-03, WCAG 1.4.11) | accepted | I checked the colour pair: 1.7:1, below 3:1 | borders `#6f93b3` (3.2:1) in `style.css` |
+| 4 | Finding 5: horizontal scroll at 320 px on Contact and on Home in Kazakh (NFR-03, WCAG 1.4.10) | accepted | my own T-05 tested only 375 px, so I had missed it | `minmax(0, 1fr)` columns, inputs `width: 100%; min-width: 0`, wrapping headings; T-05 now runs at 320 and 375 px in all languages: PASS |
+| 5 | Finding 7: `404.html` uses relative paths, so a deeper missing address loses styles and texts (FR-01, FR-02) | accepted | the reviewer was unsure; the cause is real for paths like `/projects/old` | every path in `404.html` starts with `/`; T-12 on the deployed site |
+| 6 | Finding 3: animations that never stop need a pause button (NFR-03, WCAG 2.2.2) | corrected | a pause button would add one more control for three decorative effects | instead, each animation stops by itself within 5 seconds (mountains 2 × 2.5 s, ornament one turn, cursor 4 blinks); "reduce motion" still turns all of them off |
+| 7 | Finding 6: `aria-label`s and the terminal are hard-coded in English (NFR-07, WCAG 3.1.2) | corrected | the labels must follow the language, but the terminal commands are code and my name is a proper noun | a new `data-i18n-aria` attribute in `js/i18n.js` and 4 new keys in all three files; `whoami`, `cat skills.txt` and my name stay as they are |
+| 8 | Finding 8: content disappears without JavaScript; add a `js` class and a `<noscript>` text (NFR-03) | corrected | the `js` class is right, but a `<noscript>` text would put a visible text outside the dictionaries (NFR-07) | `<html>` gets the class `js` first, `.reveal` is hidden only under `.js`; no `<noscript>` text |
+| 9 | Minor point: Google Fonts send each visitor's IP address to Google although the footer says no data is collected (NFR-04) | accepted | my privacy note must be true | the two fonts are self-hosted in `assets/fonts/` with their OFL licences (`fonts.css`); no request leaves my domain |
+| 10 | Minor point: blur the race number "429" in `peak-4120.jpg` (NFR-04) | rejected | the number is from a public mountaineering event whose result I mention myself; it is not one of my private details in 3.2 and I want the photo as it is | the photo stays unchanged; the decision is recorded in 3.2 by the public details |
 
 ---
 
@@ -417,12 +480,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://saltanat-dev.free.nf |
+| Final commit | aac92b7 (the `site/` uploaded to `htdocs/`) |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-11 |
+| Hosting limitations | InfinityFree free plan: a JavaScript bot check (`aes.js`, the `&i=1` redirect) blocks automated tools such as the online W3C validator and curl; no outgoing mail from PHP (hence the `mailto:` form); daily hit and file-count limits; uploads only through the File Manager or FTP |
+| Known limitations | the texts are filled by JavaScript, so without JavaScript the headings are empty (design decision 1; 26 validator info warnings); the form needs a mail app (the address is shown as a fallback); no photo for dance; Lighthouse Performance 84 on mobile |
 
 ### 9.2 Checks on the deployed site
 
@@ -430,11 +493,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | KZ, RU, EN on every page; the clicked language stays after a reload (T-04, T-15) |
+| Every navigation path | PASS | every menu item and button on every page, and the 404 page with its link home (T-10, T-12) |
+| Every asset (images, fonts, styles) | PASS | every photo and drawing, the styles and the self-hosted fonts load (T-16) |
+| Every form | PASS | the contact form: empty input shows three errors, valid input opens the mail app (T-08 locally, my friend's test on the hosting) |
+| Mobile layout | PASS | Google Chrome on my Android phone: the menu button, the full name in all languages, no sideways scroll (T-10, `evidence/launch-mobile.png`) |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -442,7 +505,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | the checker run is clean |
 
 ---
 
@@ -456,3 +519,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
