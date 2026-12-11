@@ -36,7 +36,11 @@ export function checkAvailability(req: AvailabilityRequest): AvailabilityResult 
     case 'past_time':
       return { isAvailable: false, reasonCode, message: 'Choose a start time later than now.' };
     case 'too_long':
-      return { isAvailable: false, reasonCode, message: 'A booking can last at most 120 minutes.' };
+      return {
+        isAvailable: false,
+        reasonCode,
+        message: `${input.durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less, or split the booking.`,
+      };
     case 'room_blocked':
       return { isAvailable: false, reasonCode, message: `${ROOM_NAME} is blocked.` };
     case 'overlap': {
