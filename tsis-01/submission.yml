@@ -9,10 +9,10 @@ schema: 1
 assignment: "tsis-01"           # do not edit
 
 student:
-  name:                         # as in the university register
-  student_id:                   # e.g. 00X000000  (here only: never on the website)
-  group:                        # your group code, as in the timetable
-  github:                       # username only, not a URL
+  name: Sultanakhmet Saltanat
+  student_id: 24B032036
+  group: Monday 16:00-19:00
+  github: CodeBySaltanat
 
 assistant:
   tool: "Bolt.new"
@@ -39,7 +39,7 @@ checker:
   pass: 26
   fail: 0
   error: 0
-  commit: HASH
+  commit: d9cc04d
   known_fails: []
 
 review_findings:
