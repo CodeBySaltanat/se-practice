@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title>Saltanat Sultanakhmet — Home</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Saltanat</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
+        <ul>
+          <li><a href="index.html" aria-current="page" data-i18n="nav.home"></a></li>
+          <li><a href="about.html" data-i18n="nav.about"></a></li>
+          <li><a href="hobbies.html" data-i18n="nav.hobbies"></a></li>
+          <li><a href="projects.html" data-i18n="nav.projects"></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact"></a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <svg class="hero-art" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="hero-ridge-title">
+        <title id="hero-ridge-title" data-i18n="home.ridgeAlt"></title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbe4ea"/>
+            <stop offset="0.55" stop-color="#e8f1f8"/>
+            <stop offset="1" stop-color="#f5f8f4"/>
+          </linearGradient>
+          <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="480" fill="url(#sky)"/>
+        <circle cx="880" cy="120" r="46" fill="#f6c8d3" opacity="0.85"/>
+        <g class="layer layer-1">
+          <path d="M0 320 L140 200 L260 290 L400 170 L560 320 L700 240 L860 330 L1020 210 L1200 310 L1200 480 L0 480 Z" fill="#a9cbe6" opacity="0.75"/>
+        </g>
+        <g class="layer layer-2">
+          <path d="M0 380 L180 270 L340 360 L520 250 L700 380 L880 290 L1060 380 L1200 330 L1200 480 L0 480 Z" fill="#c9d8c5" opacity="0.85"/>
+        </g>
+        <rect y="300" width="1200" height="180" fill="url(#mist)"/>
+        <g class="layer layer-3">
+          <path d="M0 440 L220 360 L420 430 L640 350 L860 440 L1080 370 L1200 420 L1200 480 L0 480 Z" fill="#f0b7c4" opacity="0.9"/>
+        </g>
+      </svg>
+      <div class="hero-text">
+        <img class="hero-photo fade-in" src="assets/img/portrait.jpg" alt="" data-i18n-alt="about.portraitAlt" width="110" height="110">
+        <p class="hi fade-in" data-i18n="home.hi"></p>
+        <h1 class="fade-in d1">Saltanat Sultanakhmet</h1>
+        <p class="role fade-in d2" data-i18n="home.role"></p>
+        <div class="cta-row fade-in d3">
+          <a class="btn btn-primary" href="about.html" data-i18n="home.cta.about"></a>
+          <a class="btn btn-ghost" href="projects.html" data-i18n="home.cta.projects"></a>
+          <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta.contact"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-3 reveal" style="margin-top:2.5rem;">
+      <article class="card fade-in d1">
+        <h2 data-i18n="home.card1.title"></h2>
+        <p data-i18n="home.card1.text"></p>
+      </article>
+      <article class="card fade-in d2">
+        <h2 data-i18n="home.card2.title"></h2>
+        <p data-i18n="home.card2.text"></p>
+      </article>
+      <article class="card fade-in d3">
+        <h2 data-i18n="home.card3.title"></h2>
+        <p data-i18n="home.card3.text"></p>
+      </article>
+    </section>
+
+    <section class="terminal reveal" aria-label="whoami" data-i18n-aria="term.label">
+      <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <pre><span class="ln cmd" style="animation-delay:.3s">whoami</span><span class="ln out" style="animation-delay:.9s" data-i18n="term.whoami"></span><span class="ln cmd" style="animation-delay:1.5s">cat skills.txt</span><span class="ln out" style="animation-delay:2.1s">Python · C++ · Java · HTML · CSS · JavaScript</span><span class="ln cmd" style="animation-delay:2.7s">ls ./security-lab</span><span class="ln out" style="animation-delay:3.3s">VirtualBox  Kali-Linux  Metasploit</span><span class="ln cmd" style="animation-delay:3.9s">echo $GOAL</span><span class="ln out" style="animation-delay:4.5s" data-i18n="term.goal"></span><span class="ln" style="animation-delay:5s"><span class="cursor"></span></span></pre>
+    </section>
+
+    <section class="card fade-in d2" style="margin-top:2.5rem;">
+      <p data-i18n="home.intro"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footer.note"></p>
+    </div>
+  </footer>
+
+  <script src="i18n/kk.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

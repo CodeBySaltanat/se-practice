@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title>Saltanat Sultanakhmet — About</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Saltanat</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home"></a></li>
+          <li><a href="about.html" aria-current="page" data-i18n="nav.about"></a></li>
+          <li><a href="hobbies.html" data-i18n="nav.hobbies"></a></li>
+          <li><a href="projects.html" data-i18n="nav.projects"></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact"></a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title fade-in" data-i18n="about.heading"></h1>
+    <p class="lead fade-in d1" data-i18n="about.lead"></p>
+
+    <div class="grid grid-2" style="margin-top:1.5rem;">
+      <figure class="figure fade-in d1">
+        <img src="assets/img/portrait.jpg" alt="" data-i18n-alt="about.portraitAlt" width="825" height="1100">
+      </figure>
+
+      <div class="grid" style="gap:1.4rem;">
+        <section class="card fade-in d2">
+          <h2 data-i18n="about.eduHeading"></h2>
+          <ul>
+            <li data-i18n="about.edu1"></li>
+            <li data-i18n="about.edu2"></li>
+            <li data-i18n="about.edu3"></li>
+          </ul>
+        </section>
+        <section class="card fade-in d2">
+          <h2 data-i18n="about.olympiadsHeading"></h2>
+          <p data-i18n="about.olympiads"></p>
+        </section>
+        <section class="card fade-in d3">
+          <h2 data-i18n="about.skillsHeading"></h2>
+          <p data-i18n="about.skills"></p>
+        </section>
+        <section class="card fade-in d3">
+          <h2 data-i18n="about.plansHeading"></h2>
+          <p data-i18n="about.plans"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footer.note"></p>
+    </div>
+  </footer>
+
+  <script src="i18n/kk.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

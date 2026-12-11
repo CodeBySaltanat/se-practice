@@ -1,0 +1,12 @@
+# InfinityFree (Apache): always serve over HTTPS, and show our own 404 page.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html
+
+# Review: tell browsers to use HTTPS only (only if the host has mod_headers)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

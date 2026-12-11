@@ -1,0 +1,26 @@
+"file:/tmp/claude-0/ts1/site/404.html":37.7-37.58: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/about.html":36.5-36.61: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/about.html":46.11-46.43: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/about.html":54.11-54.49: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/about.html":58.11-58.46: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/about.html":62.11-62.45: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/contact.html":36.5-36.63: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/contact.html":41.9-41.44: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/contact.html":65.9-65.39: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/contact.html":67.9-67.43: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":36.5-36.63: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":51.11-51.63: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":59.9-59.65: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":81.9-81.59: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":86.11-86.38: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/hobbies.html":121.9-121.59: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/index.html":78.9-78.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/index.html":82.9-82.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/index.html":86.9-86.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/index.html":76.5-76.67: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+"file:/tmp/claude-0/ts1/site/index.html":96.5-96.64: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+"file:/tmp/claude-0/ts1/site/projects.html":36.5-36.64: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/projects.html":41.9-41.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/projects.html":47.9-47.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/projects.html":53.9-53.41: info warning: Empty heading.
+"file:/tmp/claude-0/ts1/site/projects.html":59.9-59.41: info warning: Empty heading.

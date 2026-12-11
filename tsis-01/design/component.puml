@@ -1,0 +1,17 @@
+@startuml
+' Structure: the static site's components (TSIS 01, CP2)
+package "site/" {
+  [HTML pages\nindex, about, hobbies,\nprojects, contact, 404] as Pages
+  [css/style.css] as CSS
+  [js/i18n.js\nlanguage engine] as I18N
+  [js/main.js\nmenu, form validation] as Main
+  [i18n/kk.js, ru.js, en.js\ndictionaries] as Dict
+  [assets/img\nown photos, drawings] as Img
+}
+Pages --> CSS
+Pages --> I18N
+Pages --> Main
+I18N --> Dict
+Pages --> Img
+Main ..> [Visitor's mail app] : mailto:
+@enduml
