@@ -94,16 +94,16 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Page skeleton, header navigation, footer with privacy note | FR-01, FR-09, US-01 | must | 1 | done in the first output, being reviewed |
-| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | done in the first output, being reviewed |
-| Home and About content | FR-04, FR-05, US-01 | must | 1 | done in the first output, being reviewed |
-| Contact page with validation | FR-08, US-05, NFR-05 | must | 1 | done in the first output, being reviewed |
-| Responsive layout and mobile menu | NFR-01, US-06 | must | 1 | done in the first output, being reviewed |
-| Projects cards | FR-07, US-04 | must | 2 | planned |
-| Hobbies with compressed own photos and drawings | FR-06, NFR-06 | should | 2 | planned |
-| Pastel glass style, misty mountain hero, gentle animations | NFR-02 | should | 2 | planned |
-| Accessibility and performance pass (Lighthouse) | NFR-03, NFR-06 | must | 2 | planned |
-| 404 page | NFR-02 | could | 2 | planned |
+| Page skeleton, header navigation, footer with privacy note | FR-01, FR-09, US-01 | must | 1 | done (CP3) |
+| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | done (CP3); one bug open, see CP4 |
+| Home and About content | FR-04, FR-05, US-01 | must | 1 | done (CP3) |
+| Contact page with validation | FR-08, US-05, NFR-05 | must | 1 | done (CP3) |
+| Responsive layout and mobile menu | NFR-01, US-06 | must | 1 | done (CP3) |
+| Projects cards | FR-07, US-04 | must | 2 | done (CP3 clean-up) |
+| Hobbies with compressed own photos and drawings | FR-06, NFR-06 | should | 2 | done (CP3 clean-up) |
+| Pastel glass style, misty mountain hero, gentle animations | NFR-02 | should | 2 | done (CP3) |
+| Accessibility and performance pass (Lighthouse) | NFR-03, NFR-06 | must | 2 | planned (CP4) |
+| 404 page | NFR-02 | could | 2 | done (CP3) |
 
 ### 2.5 Checkpoints
 
@@ -114,7 +114,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-10 | 2c6400a | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
 | CP2 Design | 2026-12-10 | 22c9963 | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
-| CP3 Prototype | 2026-12-11 | this commit | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing |
+| CP3 Prototype | 2026-12-11 | 75e20d8, 9316f97, the clean-up commit after 9316f97 | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing; then the clean-up of 5.2 (own photos, AC-01 and AC-04 fixes, README, AGENTS.md, .htaccess) |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -135,7 +135,7 @@ language version exists (`n/a` for an image without text).
 | Projects: four project descriptions | yes | yes | yes | my course projects (two are team projects, described as team projects, no teammates named); owner: me | my own text |
 | Contact: labels, form, validation messages, privacy note | yes | yes | yes | written by me; owner: me | my own text |
 | Portrait photo | n/a | n/a | n/a | my own photo; owner: me | I publish it myself; compressed, metadata removed |
-| Four mountain photos (Big Almaty Peak 3680 m with the flag, the ridge, the selfie in a helmet, Peak 28 Panfilov Heroes 4120 m) | n/a | n/a | n/a | my own photos from my hikes; owner: me | I publish them myself; the other climbers in the selfie are tiny and unrecognisable; metadata removed |
+| Four mountain photos (Big Almaty Peak 3680 m with the flag, the ridge, the selfie in a helmet, Peak 28 Panfilov Heroes 4120 m) | n/a | n/a | n/a | my own photos from my hikes, all taken on my phone: the selfie by me, the summit photos by a friend; owner: me | I publish them myself; my friend agreed to the publication; the other climbers in the selfie are tiny and unrecognisable; metadata removed |
 | Three drawings (pencil, watercolour, marker) | n/a | n/a | n/a | drawn by me; owner: me | my own work; drawings of existing characters are labelled "fan art" |
 | Mountain hero illustration (SVG layers) | n/a | n/a | n/a | drawn in code for this site; owner: me | my own work |
 | Fonts | n/a | n/a | n/a | Google Fonts | SIL Open Font License 1.1 |
@@ -269,11 +269,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | I read every generated file and searched for references to each one. Removed: `public/vite.svg` (referenced nowhere), the Vite `.gitignore`, and the platform folder `.bolt/` (replaced by `AGENTS.md`) |
+| Placeholder text | No "Lorem ipsum" or "John Doe" (searched all files). Found and removed the `og:image` / `twitter:image` meta tags pointing to bolt.new's default picture on all six pages; the images the pages pointed to were missing, so I added my own files |
+| Fabricated claims | Compared every text with my facts from CP1: no invented achievement or project. Wrong descriptions corrected: the Big Almaty Peak photo was "a small flag on a summit", the drawings had guessed media (watercolour / pencil / gouache); now real media and "fan art" labels. Missing facts added: technologies and my role for each project (AC-04) and a Contact button on Home (AC-01) |
+| Exposed secrets | none found: searched for "key", "token", "password", "secret" and API-key patterns; the site has no API and no credentials; the checker's W2 found no key-like string |
+| Unnecessary packages | `package.json` and `package-lock.json` declared only `vite` as a dev dependency, which a static site without a build step never uses: both removed. No external JavaScript library remains |
 
 ---
 

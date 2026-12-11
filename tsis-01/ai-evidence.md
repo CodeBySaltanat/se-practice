@@ -312,32 +312,68 @@ One thing for you to do: add your photos as `assets/img/portrait.jpg`, `peak-fla
 
 <!-- Write below this line -->
 
+I agree with the review of the first output. Right: all three languages are filled with real Kazakh and Russian, the keys are identical, the form validates and opens the mail app, nothing is invented, the code is plain HTML, CSS and JS as asked. Wrong: Home had no Contact button (AC-01 failed), the project cards had no technologies (AC-04 failed), the alt texts described the photos wrongly ("a small flag" instead of Big Almaty Peak, guessed drawing media, no fan-art label), and the starter left package.json with Vite, public/vite.svg and an og:image from bolt.new. I also found a language bug: with ?lang=ru in the address, clicking KZ and reloading brings Russian back. I committed the output unchanged (75e20d8) and fixed these points in the next exchanges.
+
 ---
 
 ## Exchange 3
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | refactoring |
+| Tool and model | Claude (claude.ai chat), Claude Opus 5.5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | the whole `site/` of commit 75e20d8 (the Bolt zip), my photos and drawings, AC-01 to AC-06, the privacy rules of 3.2, the technologies and roles of my projects |
 
 ### Prompt
 
 ```text
-(paste here)
+Refactoring and clean-up of my site/ (the Bolt.new first output, committed unchanged). Keep the architecture: static HTML, CSS and vanilla JS, texts only in i18n/kk.js, ru.js, en.js with identical keys. Do: (1) add my own photos to assets/img (I attach them in this chat: portrait, Big Almaty Peak 3680 m with the flag, the ridge, the helmet selfie, Peak 28 Panfilov Heroes 4120 m, three drawings), compressed to under 300 KB each with EXIF metadata removed, with correct translated alt texts and captions, and the drawings of existing characters labelled fan art; (2) add a Contact button on Home next to Projects (AC-01); (3) add the technologies and individual/team role to each project card (AC-04): [ТЕХНОЛОГИИ]; (4) remove what a static site does not need: package.json, package-lock.json, public/vite.svg, the bolt.new og:image meta tags; (5) add .htaccess with an HTTP-to-HTTPS redirect and ErrorDocument 404; (6) add site/README.md and site/AGENTS.md (scope, commands, conventions, acceptance criteria AC-01 to AC-06). Do not change any fact; list every file you changed and why.
+
+[The technologies were given in the same message, in Russian, as follows:]
+ну почти все они написаны через джанго+реакт и майскюл. ну вот портал всп да нврн там только джава . часто я делала все в проекте по еде я была главной по фуллтек. в последнем про отель главная моя роль тестировщик аналитик и интеграции.
 ```
 
 ### Response
 
 ```text
-(paste here)
+Done. I kept the architecture (static HTML, CSS, vanilla JS; every text only in `i18n/kk.js`, `ru.js`, `en.js`) and changed no fact. Every file I touched, and why:
+
+**Added**
+- `assets/img/portrait.jpg`, `peak-flag.jpg`, `ridge.jpg`, `helmet.jpg`, `peak-4120.jpg`, `drawing-1.jpg`, `drawing-2.jpg`, `drawing-3.jpg`: your own photos and drawings, resized to at most 1100 px and saved as JPEG quality 82 with no EXIF block (checked: an empty EXIF dictionary). Sizes 56–161 KB, all under the 300 KB of NFR-06.
+- `.htaccess`: an HTTP→HTTPS redirect (it checks both `HTTPS` and `X-Forwarded-Proto`, because InfinityFree sits behind a proxy) and `ErrorDocument 404 /404.html`.
+- `README.md`: what the site is, a file map, how to run it locally (`python -m http.server 8000`), how to deploy it to `htdocs/`, the licences (Google Fonts under SIL OFL 1.1, own photos and drawings).
+- `AGENTS.md`: scope, commands, conventions (keys in all three dictionaries, `textContent` only, own images under 300 KB), forbidden actions (no private data, no invented facts, no credentials, no npm) and AC-01 to AC-06.
+
+**Changed**
+- `index.html`: a third button, "Contact me", next to "My projects" (AC-01: Projects and Contact on the first screen).
+- `projects.html`: each card got two lines, Technologies and My role, from the facts you gave: food-ordering — Django, React, MySQL, team project, lead full-stack developer; hotel — Django, React, MySQL, team project, testing, analysis and integrations; university-portal-like — Java, team project; Smart Campus Room Checker — React, TypeScript, Vite, Vitest, individual project (AC-04).
+- `hobbies.html`: the drawing and mountain images now use your real files, with their real width and height (no layout jump), `loading="lazy"`, a translated `<figcaption>` each, and one more photo (`ridge.jpg`, which the first output referenced in the prompt but never placed). A short note says the summit photos were taken by a friend on your phone, with his agreement.
+- `about.html`: the portrait's width and height set to the real file (825 × 1100).
+- `i18n/kk.js`, `ru.js`, `en.js`: new keys in all three (`home.cta.contact`, the captions, `hobbies.photoNote`, `projects.techLabel`, `projects.roleLabel`, `projects.pN.tech`, `projects.pN.role`); corrected alt texts: the first output called the Big Almaty Peak photo "a small flag on a summit" and guessed the drawing media wrongly (watercolour / pencil / gouache); now each drawing is labelled "Fan art" with its real medium. In Kazakh I also fixed two words: «кенес» → «кенеп» (canvas) and «карточка фокустары» → «карта фокустары» (card tricks). All three files still have identical keys (110 each).
+- `style.css`: `.card .meta` for the new project lines; `aspect-ratio: 3 / 4` and `object-fit: cover` on `.figure img`, so the photos in a row have the same height.
+- All six pages: removed the `og:image`, `twitter:card` and `twitter:image` meta tags that pointed to bolt.new's default image.
+
+**Removed**
+- `package.json`, `package-lock.json`: a Vite starter the static site never uses (no build step, no npm, NFR-06).
+- `public/vite.svg`: the starter's logo, referenced nowhere.
+- `.gitignore`: the starter's Vite ignore list, which has nothing to ignore any more.
+- `.bolt/`: the platform's project memory; `AGENTS.md` replaces it as the instruction file.
+
+**Checked**
+- Each page in Kazakh: no element with an empty text, `<html lang="kk">`, a Kazakh `<title>`.
+- No console error from the site's own scripts (only the Google Fonts request failed in my sandbox, which has no internet; it loads normally in a browser).
+
+**Not done, still open**
+- The language-switch bug you noted is untouched: with `?lang=ru` in the address, clicking KZ changes the page, but a reload brings Russian back, because the URL keeps `?lang=ru` and wins over localStorage. That belongs to the debugging step.
+- Nothing is deployed yet; the HTTPS redirect can only be tested on InfinityFree.
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+I checked every changed file. Accepted: my photos and drawings are added under 300 KB each without metadata, the captions and alt texts are correct now, the drawings are labelled fan art, Home has a Contact button (AC-01), each project card shows technologies and my role (AC-04), the Vite files and the bolt.new og:image are gone, README.md, AGENTS.md and .htaccess are added. I looked at the pages in all three languages and compared the project roles with what I really did. The language bug stays for the debugging step. The HTTPS redirect can only be checked after the deployment.
 
 ---
 

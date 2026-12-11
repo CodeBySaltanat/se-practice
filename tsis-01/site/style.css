@@ -319,6 +319,8 @@ main {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 4;   /* same height for every photo in a row (CP3 clean-up) */
+  object-fit: cover;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -456,4 +458,10 @@ main {
 
 @media (min-width: 768px) {
   .site-nav { display: block !important; }
+}
+
+/* Project cards: technologies and role (added at the CP3 clean-up, AC-04) */
+.card .meta {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
 }
