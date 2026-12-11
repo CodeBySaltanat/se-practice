@@ -136,5 +136,10 @@ window.I18N.en = {
   "peak.khr": "Khrishchaty Peak",
   "peak.kar": "Karniznyi Peak",
   "peak.p28": "Peak 28 Panfilov Heroes",
-  "unit.m": "m"
+  "unit.m": "m",
+  "contact.sent": "If no mail app opened, write to s_sultanakhmet@kbtu.kz.",
+  "nav.label": "Main navigation",
+  "lang.label": "Language",
+  "hobbies.statsLabel": "In numbers",
+  "term.label": "About me as a terminal"
 };

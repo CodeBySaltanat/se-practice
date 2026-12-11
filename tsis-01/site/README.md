@@ -15,7 +15,8 @@ Six pages: `index.html` (Home), `about.html`, `hobbies.html`, `projects.html`, `
 | `js/i18n.js` | the language engine: `?lang=`, then localStorage, then the browser, then English |
 | `js/main.js` | the mobile menu |
 | `js/contact.js` | the contact form: validation in the browser, then a `mailto:` link |
-| `style.css` | the only stylesheet (colours as CSS variables) |
+| `style.css`, `fonts.css` | the stylesheet (colours as CSS variables) and the self-hosted fonts |
+| `js/effects.js` | reveal on scroll, counters, parallax, the lightbox and the peaks chart |
 | `assets/img/` | my own photos and drawings, compressed, metadata removed |
 | `.htaccess` | HTTPS redirect and the 404 page on InfinityFree |
 
@@ -37,8 +38,8 @@ languages afterwards.
 
 | Part | Licence |
 | --- | --- |
-| Cormorant Garamond and Manrope (Google Fonts) | SIL Open Font License 1.1 |
-| Photos and drawings in `assets/img/` | my own; the summit photos were taken by a friend on my phone, with his agreement |
+| Cormorant Garamond and Manrope (Google Fonts), self-hosted in `assets/fonts/` from the @fontsource packages | SIL Open Font License 1.1 (licence files in `assets/fonts/`) |
+| Photos and drawings in `assets/img/` | my own; the summit photos were taken by a friend on my phone, with the friend's agreement |
 | Mountain SVG on Home | drawn in code for this site |
 
 No other template, framework, icon set or library is used.

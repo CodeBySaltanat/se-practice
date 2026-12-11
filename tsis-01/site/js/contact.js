@@ -70,6 +70,8 @@
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
 
-    form.reset();
+    // Review finding 1: keep the text (no form.reset()), and say what to do if no mail app opened.
+    var status = document.getElementById('form-status');
+    if (status) { status.textContent = tr('contact.sent'); status.hidden = false; }
   });
 })();

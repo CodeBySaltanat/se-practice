@@ -136,5 +136,10 @@ window.I18N.kk = {
   "peak.khr": "Хрищатый шыңы",
   "peak.kar": "Карнизный шыңы",
   "peak.p28": "«28 панфиловшы» шыңы",
-  "unit.m": "м"
+  "unit.m": "м",
+  "contact.sent": "Пошта қолданбасы ашылмаса, s_sultanakhmet@kbtu.kz мекенжайына жазыңыз.",
+  "nav.label": "Негізгі мәзір",
+  "lang.label": "Тіл",
+  "hobbies.statsLabel": "Сандармен",
+  "term.label": "Мен туралы терминал түрінде"
 };

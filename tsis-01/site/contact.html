@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
   <title>Saltanat Sultanakhmet — Contact</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="contact">
@@ -16,7 +15,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">Saltanat</a>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
         <ul>
           <li><a href="index.html" data-i18n="nav.home"></a></li>
           <li><a href="about.html" data-i18n="nav.about"></a></li>
@@ -25,7 +24,7 @@
           <li><a href="contact.html" aria-current="page" data-i18n="nav.contact"></a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
         <button type="button" data-lang="kk">KZ</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="en">EN</button>
@@ -44,20 +43,21 @@
         <form class="contact-form" id="contact-form" novalidate>
           <div class="field">
             <label for="name" data-i18n="contact.name.label"></label>
-            <input type="text" id="name" name="name" autocomplete="name" data-i18n-placeholder="contact.name.placeholder">
+            <input type="text" id="name" name="name" aria-required="true" aria-describedby="name-error" autocomplete="name" data-i18n-placeholder="contact.name.placeholder">
             <p class="error" id="name-error" hidden></p>
           </div>
           <div class="field">
             <label for="email" data-i18n="contact.email.label"></label>
-            <input type="email" id="email" name="email" autocomplete="email" data-i18n-placeholder="contact.email.placeholder">
+            <input type="email" id="email" name="email" aria-required="true" aria-describedby="email-error" autocomplete="email" data-i18n-placeholder="contact.email.placeholder">
             <p class="error" id="email-error" hidden></p>
           </div>
           <div class="field">
             <label for="message" data-i18n="contact.message.label"></label>
-            <textarea id="message" name="message" data-i18n-placeholder="contact.message.placeholder"></textarea>
+            <textarea id="message" name="message" aria-required="true" aria-describedby="message-error" data-i18n-placeholder="contact.message.placeholder"></textarea>
             <p class="error" id="message-error" hidden></p>
           </div>
           <button class="btn btn-primary" type="submit" data-i18n="contact.send"></button>
+          <p class="form-note" id="form-status" role="status" hidden></p>
           <p class="form-note" data-i18n="contact.note"></p>
         </form>
       </section>

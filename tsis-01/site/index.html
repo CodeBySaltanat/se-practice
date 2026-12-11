@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
   <title>Saltanat Sultanakhmet — Home</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
@@ -16,7 +15,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">Saltanat</a>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
         <ul>
           <li><a href="index.html" aria-current="page" data-i18n="nav.home"></a></li>
           <li><a href="about.html" data-i18n="nav.about"></a></li>
@@ -25,7 +24,7 @@
           <li><a href="contact.html" data-i18n="nav.contact"></a></li>
         </ul>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
         <button type="button" data-lang="kk">KZ</button>
         <button type="button" data-lang="ru">RU</button>
         <button type="button" data-lang="en">EN</button>
@@ -90,7 +89,7 @@
       </article>
     </section>
 
-    <section class="terminal reveal" aria-label="whoami">
+    <section class="terminal reveal" aria-label="whoami" data-i18n-aria="term.label">
       <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <pre><span class="ln cmd" style="animation-delay:.3s">whoami</span><span class="ln out" style="animation-delay:.9s" data-i18n="term.whoami"></span><span class="ln cmd" style="animation-delay:1.5s">cat skills.txt</span><span class="ln out" style="animation-delay:2.1s">Python · C++ · Java · HTML · CSS · JavaScript</span><span class="ln cmd" style="animation-delay:2.7s">ls ./security-lab</span><span class="ln out" style="animation-delay:3.3s">VirtualBox  Kali-Linux  Metasploit</span><span class="ln cmd" style="animation-delay:3.9s">echo $GOAL</span><span class="ln out" style="animation-delay:4.5s" data-i18n="term.goal"></span><span class="ln" style="animation-delay:5s"><span class="cursor"></span></span></pre>
     </section>

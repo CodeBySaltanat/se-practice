@@ -136,5 +136,10 @@ window.I18N.ru = {
   "peak.khr": "Пик Хрищатый",
   "peak.kar": "Пик Карнизный",
   "peak.p28": "Пик «28 панфиловцев»",
-  "unit.m": "м"
+  "unit.m": "м",
+  "contact.sent": "Если почтовое приложение не открылось, напишите на s_sultanakhmet@kbtu.kz.",
+  "nav.label": "Главное меню",
+  "lang.label": "Язык",
+  "hobbies.statsLabel": "В цифрах",
+  "term.label": "Обо мне в виде терминала"
 };

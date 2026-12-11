@@ -63,6 +63,9 @@
     eachNode('[data-i18n-alt]', function (el) {
       el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'), lang));
     });
+    eachNode('[data-i18n-aria]', function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'), lang));
+    });
     eachNode('[data-i18n-placeholder]', function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'), lang));
     });

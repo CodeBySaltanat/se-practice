@@ -44,17 +44,20 @@ const log = (id, ok, obs) => { out.push(`${id} ${ok ? 'PASS' : 'FAIL'} - ${obs}`
   log('T-04', t4 === '?lang=kk lang=kk', `after the click and a reload: ${t4}`);
 
   // T-05 AC-06 at 375 px
-  const m = await b.newPage({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
   let hs = [];
-  for (const pg of PAGES) {
-    await m.goto(BASE + pg + '.html?lang=kk');
-    await m.waitForTimeout(200);
-    if (await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) hs.push(pg);
+  for (const w of [320, 375]) {
+    const mm = await b.newPage({ viewport: { width: w, height: 667 }, isMobile: true, hasTouch: true });
+    for (const lg of ['kk', 'ru', 'en']) for (const pg of PAGES) {
+      await mm.goto(BASE + pg + '.html?lang=' + lg);
+      await mm.waitForTimeout(150);
+      if (await mm.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) hs.push(w + 'px ' + lg + ' ' + pg);
+    }
   }
+  const m = await b.newPage({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
   await m.goto(BASE + 'index.html?lang=kk');
   await m.click('#menu-btn');
   const menuOpen = await m.$eval('#site-nav', n => n.classList.contains('open') && getComputedStyle(n).display !== 'none');
-  log('T-05', hs.length === 0 && menuOpen, `horizontal scroll on: ${hs.length ? hs.join(', ') : 'no page'}; the menu button opened the navigation: ${menuOpen}`);
+  log('T-05', hs.length === 0 && menuOpen, `6 pages x 3 languages at 320 and 375 px, horizontal scroll on: ${hs.length ? hs.join(', ') : 'no page'}; the menu button opened the navigation: ${menuOpen}`);
 
   // T-06 AC-01, desktop and phone
   const res = [];
@@ -93,7 +96,10 @@ const log = (id, ok, obs) => { out.push(`${id} ${ok ? 'PASS' : 'FAIL'} - ${obs}`
     p.waitForEvent('request', r => r.url().startsWith('mailto:'), { timeout: 2000 }).catch(() => null),
     p.click('#contact-form button[type=submit]')
   ]);
-  log('T-08', errsKk.length === 3 && !!emailErr, `empty submit: ${errsKk.length} errors in Kazakh ("${errsKk[0]}"); invalid e-mail: "${emailErr}"; valid input: ${req ? 'mailto request ' + req.url().slice(0, 60) : 'a mailto: navigation was started (the headless browser has no mail app)'}`);
+  await p.waitForTimeout(300);
+  const kept = await p.$eval('#message', t => t.value);
+  const note = await p.$eval('#form-status', e => !e.hidden && e.textContent);
+  log('T-08', errsKk.length === 3 && !!emailErr && kept === 'Hello' && !!note, `empty submit: ${errsKk.length} errors in Kazakh ("${errsKk[0]}"); invalid e-mail: "${emailErr}"; valid input: ${req ? 'mailto request ' + req.url().slice(0, 60) : 'a mailto: navigation was started (the headless browser has no mail app)'}; after it the message is kept ("${kept}") and the note says "${note}"`);
 
   // T-09 accessibility (axe-core 4.10.2)
   const ax = [];
@@ -121,6 +127,14 @@ const log = (id, ok, obs) => { out.push(`${id} ${ok ? 'PASS' : 'FAIL'} - ${obs}`
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   const closed = await p.$eval('#lightbox', d => !d.open);
   log('T-14', open && closed, `Enter on the first picture opened the dialog: ${open}; Escape closed it: ${closed}`);
+
+  // T-17 AC-04: four project cards with technologies and role, in each language
+  const t17 = [];
+  for (const lg of ['kk', 'ru', 'en']) {
+    await p.goto(BASE + 'projects.html?lang=' + lg);
+    t17.push(await p.evaluate((lg) => { const c = [...document.querySelectorAll('main article.card')]; return lg + ': ' + c.length + ' cards, ' + c.filter(a => a.querySelectorAll('.meta').length === 2 && [...a.querySelectorAll('.meta span')].every(s => s.textContent.trim())).length + ' with technologies and role'; }, lg));
+  }
+  log('T-17', t17.every(x => /4 cards, 4 with/.test(x)), t17.join('; '));
 
   out.push('page errors: ' + (errs.length ? errs.join(' | ') : 'none'));
   console.log(out.join('\n'));
