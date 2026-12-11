@@ -1,14 +1,18 @@
 """Input validation for the Alatau Trips fee calculator. Returns (values, error)."""
+import re
 
 MAX_PARTICIPANTS = 12
 MAX_DAYS = 10
 
 
 def _whole_number(text, low, high):
-    """The text as an int in [low, high], or None."""
+    """The text as an int in [low, high], or None. Only the digits 0-9 count: "1_2", "+3" and "\uff15" are rejected."""
+    text = str(text).strip()
+    if not re.fullmatch(r"[0-9]+", text):
+        return None
     try:
-        value = int(str(text).strip())
-    except ValueError:
+        value = int(text)
+    except ValueError:              # more digits than Python converts (Python 3.11+ limit)
         return None
     if low <= value <= high:
         return value
