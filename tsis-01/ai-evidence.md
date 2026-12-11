@@ -260,21 +260,52 @@ Note: the three-backtick fences inside the response were replaced with ~~~ so th
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | implementation |
+| Tool and model | Bolt.new (free plan), model not displayed |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | the prompt itself: my requirements (pages, language mechanism, contact form), the true facts from CP1, the design from CP2 (style, fonts, image paths) and the hosting constraint |
 
 ### Prompt
 
 ```text
-(paste here)
+Build the first version of my personal website from my requirements and design. Plain static site only: HTML, CSS and vanilla JavaScript, no frameworks, no build step, no npm packages, so it can be uploaded as files to free InfinityFree hosting.
+
+Pages: index.html (Home), about.html, hobbies.html, projects.html, contact.html and 404.html. Every page has the same header navigation with the current page highlighted (aria-current), a KZ / RU / EN language switch, a menu button below 768 px, and a footer with a short privacy note.
+
+Languages: all texts live in i18n/kk.js, i18n/ru.js and i18n/en.js (window.I18N.kk / .ru / .en objects with identical keys); HTML elements carry data-i18n keys; js/i18n.js picks the language from ?lang=, then localStorage, then the browser, then English, fills the texts, sets <html lang>, the <title> and the meta description, and adds ?lang= to internal links so switching keeps the visitor on the same page. Write real Kazakh and Russian, not English.
+
+Contact page: a link to github.com/CodeBySaltanat, the university e-mail s_sultanakhmet@kbtu.kz, and a form (name, e-mail, message) validated in the browser with error messages in the current language; valid input opens a mailto: link; nothing is sent to a server.
+
+Content, true facts only, invent nothing: Saltanat Sultanakhmet, 3rd-year Information Systems student at KBTU, Almaty. Secondary school No. 267 in Kyzylorda; UNT preparation with the Arystan online academy. Skills: Python, C++, Java, HTML, CSS, JavaScript; VS Code; VirtualBox, Kali Linux, Metasploit (Cybersecurity and Ethical Hacking courses). Plans: grow as a cybersecurity specialist while learning AI engineering, work at a large tech company. Hobbies: Kazakh national dance for 7 years, soloist of my group; self-taught drawing since kindergarten (pencil, canvas, watercolour, gouache, tapestry), prizes at drawing competitions including 1st place at a city stage, some drawings are fan art; mountain hiking: 8 of the 15 Alatau peaks plus 3 more, one 2A-category peak, two certificates from the Almaty Mountaineering Federation for Peak 28 Panfilov Heroes (4120 m) and Khrishchaty Peak (3950 m); also singing, sign language, card tricks. Took part in school olympiads in Russian and English. Projects: food-ordering website (Web Development course), hotel website (Fundamentals of Information Systems, team project), university-portal-like website (OOP course, team project), Smart Campus Room Checker (AI-Driven Software Engineering course).
+
+Style: soft pastel pink, light blue, white and light natural colours; glassy translucent cards; a misty mountain hero drawn with inline SVG layers; Cormorant Garamond headings and Manrope text from Google Fonts; gentle fade-in animations; visually unusual but with an obvious navigation; responsive from 320 px; accessible: alt texts, contrast 4.5:1, visible keyboard focus. Use image paths assets/img/portrait.jpg, peak-flag.jpg, ridge.jpg, helmet.jpg, peak-4120.jpg, drawing-1.jpg, drawing-2.jpg, drawing-3.jpg with translated alt texts; I will add the files myself.
 ```
 
 ### Response
 
+The chat text of Bolt's answer, unedited. Its code is not repeated here:
+
 ```text
-(paste here)
+I'll build your static site now. First a quick look at the current scaffolding, then I'll replace it with the plain HTML/CSS/JS structure.
+
+I have the structure. Now I'll write the translation files, the language engine, the styles, and the scripts.
+
+All texts and scripts are in. Now the shared stylesheet with the pastel glassy theme.
+
+Styles done. Now the six pages, all sharing the same header, footer and scripts.
+
+All pages are written. Now I'll clean out the old starter files and verify that every translation key used in the HTML exists in all three languages.
+
+Your website is ready — six plain pages (Home, About, Hobbies, Projects, Contact, 404) with no frameworks, which you can upload straight to InfinityFree. Here's what you'll see:
+
+- **Look**: soft pastel pink, blue and white tones, glassy translucent cards, a hand-drawn SVG hero of misty mountain layers on the home page, and gentle fade-in animations. Headings use Cormorant Garamond, body text uses Manrope.
+- **Languages**: the KZ / RU / EN switch in the header translates every page, including form errors, alt texts, page titles and the hidden description for search engines. The choice is remembered, and links carry the language with them so nobody lands on the wrong version. I wrote real Kazakh and Russian throughout.
+- **Contact page**: your GitHub and university e-mail, plus a form that checks name, e-mail and message in the browser. If something is missing, it shows the error in the current language; if everything is valid, it opens the visitor's own e-mail app — nothing goes to any server.
+- **Accessibility**: the current page is highlighted in the menu, the mobile menu appears below 768 px, all photos have translated alt texts, and keyboard focus is clearly visible.
+
+One thing for you to do: add your photos as `assets/img/portrait.jpg`, `peak-flag.jpg`, `ridge.jpg`, `helmet.jpg`, `peak-4120.jpg`, `drawing-1.jpg`, `drawing-2.jpg` and `drawing-3.jpg` — the pages already point to them. Also, so the 404 page shows up on free hosting, add a one-line `.htaccess` file with `ErrorDocument 404 /404.html` when you upload. I verified that all three language files share identical keys and that every link resolves correctly.
+
+[... the generated files are omitted: site/ as committed in 75e20d8 ...]
 ```
 
 ### My evaluation

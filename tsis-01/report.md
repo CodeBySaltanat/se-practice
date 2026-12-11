@@ -94,11 +94,11 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Page skeleton, header navigation, footer with privacy note | FR-01, FR-09, US-01 | must | 1 | planned |
-| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | planned |
-| Home and About content | FR-04, FR-05, US-01 | must | 1 | planned |
-| Contact page with validation | FR-08, US-05, NFR-05 | must | 1 | planned |
-| Responsive layout and mobile menu | NFR-01, US-06 | must | 1 | planned |
+| Page skeleton, header navigation, footer with privacy note | FR-01, FR-09, US-01 | must | 1 | done in the first output, being reviewed |
+| Language engine and three dictionaries | FR-02, FR-03, US-02, US-03, NFR-07 | must | 1 | done in the first output, being reviewed |
+| Home and About content | FR-04, FR-05, US-01 | must | 1 | done in the first output, being reviewed |
+| Contact page with validation | FR-08, US-05, NFR-05 | must | 1 | done in the first output, being reviewed |
+| Responsive layout and mobile menu | NFR-01, US-06 | must | 1 | done in the first output, being reviewed |
 | Projects cards | FR-07, US-04 | must | 2 | planned |
 | Hobbies with compressed own photos and drawings | FR-06, NFR-06 | should | 2 | planned |
 | Pastel glass style, misty mountain hero, gentle animations | NFR-02 | should | 2 | planned |
@@ -113,8 +113,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-10 | 2c6400a | none | first checkpoint: baseline, 9 FR, 7 NFR, 6 stories with criteria, backlog in two iterations; content inventory and privacy classification; the AI's planning story US-07 was dropped as the least important |
-| CP2 Design | 2026-12-10 | this commit | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
-| CP3 Prototype | | | | |
+| CP2 Design | 2026-12-10 | 22c9963 | none | sitemap, desktop and mobile wireframes, use-case and component diagrams in PlantUML, architecture with the language switch, three design decisions, reused components |
+| CP3 Prototype | 2026-12-11 | this commit | none | the first Bolt.new output committed unchanged in `site/` (75e20d8); the initial prompt in 5.1 and Exchange 2; risks seen: placeholder `og:image` from bolt.new, a Vite `package.json` that a static site does not need, image files still missing |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -241,12 +241,25 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 75e20d8
+
+Generated in Bolt.new (free plan) on 2026-12-11 from this prompt, downloaded as a zip and copied into
+`site/` without any change (commit message `tsis-01: CP3 first AI output, unchanged`).
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Build the first version of my personal website from my requirements and design. Plain static site only: HTML, CSS and vanilla JavaScript, no frameworks, no build step, no npm packages, so it can be uploaded as files to free InfinityFree hosting.
+
+Pages: index.html (Home), about.html, hobbies.html, projects.html, contact.html and 404.html. Every page has the same header navigation with the current page highlighted (aria-current), a KZ / RU / EN language switch, a menu button below 768 px, and a footer with a short privacy note.
+
+Languages: all texts live in i18n/kk.js, i18n/ru.js and i18n/en.js (window.I18N.kk / .ru / .en objects with identical keys); HTML elements carry data-i18n keys; js/i18n.js picks the language from ?lang=, then localStorage, then the browser, then English, fills the texts, sets <html lang>, the <title> and the meta description, and adds ?lang= to internal links so switching keeps the visitor on the same page. Write real Kazakh and Russian, not English.
+
+Contact page: a link to github.com/CodeBySaltanat, the university e-mail s_sultanakhmet@kbtu.kz, and a form (name, e-mail, message) validated in the browser with error messages in the current language; valid input opens a mailto: link; nothing is sent to a server.
+
+Content, true facts only, invent nothing: Saltanat Sultanakhmet, 3rd-year Information Systems student at KBTU, Almaty. Secondary school No. 267 in Kyzylorda; UNT preparation with the Arystan online academy. Skills: Python, C++, Java, HTML, CSS, JavaScript; VS Code; VirtualBox, Kali Linux, Metasploit (Cybersecurity and Ethical Hacking courses). Plans: grow as a cybersecurity specialist while learning AI engineering, work at a large tech company. Hobbies: Kazakh national dance for 7 years, soloist of my group; self-taught drawing since kindergarten (pencil, canvas, watercolour, gouache, tapestry), prizes at drawing competitions including 1st place at a city stage, some drawings are fan art; mountain hiking: 8 of the 15 Alatau peaks plus 3 more, one 2A-category peak, two certificates from the Almaty Mountaineering Federation for Peak 28 Panfilov Heroes (4120 m) and Khrishchaty Peak (3950 m); also singing, sign language, card tricks. Took part in school olympiads in Russian and English. Projects: food-ordering website (Web Development course), hotel website (Fundamentals of Information Systems, team project), university-portal-like website (OOP course, team project), Smart Campus Room Checker (AI-Driven Software Engineering course).
+
+Style: soft pastel pink, light blue, white and light natural colours; glassy translucent cards; a misty mountain hero drawn with inline SVG layers; Cormorant Garamond headings and Manrope text from Google Fonts; gentle fade-in animations; visually unusual but with an obvious navigation; responsive from 320 px; accessible: alt texts, contrast 4.5:1, visible keyboard focus. Use image paths assets/img/portrait.jpg, peak-flag.jpg, ridge.jpg, helmet.jpg, peak-4120.jpg, drawing-1.jpg, drawing-2.jpg, drawing-3.jpg with translated alt texts; I will add the files myself.
 ```
 
 ### 5.2 Clean-up of the generated code
