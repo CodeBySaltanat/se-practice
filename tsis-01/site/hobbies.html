@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title>Saltanat Sultanakhmet — Hobbies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="hobbies">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Saltanat</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home"></a></li>
+          <li><a href="about.html" data-i18n="nav.about"></a></li>
+          <li><a href="hobbies.html" aria-current="page" data-i18n="nav.hobbies"></a></li>
+          <li><a href="projects.html" data-i18n="nav.projects"></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact"></a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu"></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title fade-in" data-i18n="hobbies.heading"></h1>
+    <p class="lead fade-in d1" data-i18n="hobbies.lead"></p>
+
+    <section class="grid grid-2" style="margin-top:1.5rem;">
+      <article class="card fade-in d1">
+        <h2 data-i18n="hobbies.dance.title"></h2>
+        <p data-i18n="hobbies.dance.text"></p>
+      </article>
+      <article class="card fade-in d1">
+        <h2 data-i18n="hobbies.drawing.title"></h2>
+        <p data-i18n="hobbies.drawing.text"></p>
+      </article>
+    </section>
+
+    <section class="grid grid-3" style="margin-top:1.4rem;">
+      <figure class="figure fade-in d2">
+        <img src="assets/img/drawing-1.jpg" alt="" data-i18n-alt="hobbies.drawing1Alt" width="600" height="800">
+      </figure>
+      <figure class="figure fade-in d2">
+        <img src="assets/img/drawing-2.jpg" alt="" data-i18n-alt="hobbies.drawing2Alt" width="600" height="800">
+      </figure>
+      <figure class="figure fade-in d2">
+        <img src="assets/img/drawing-3.jpg" alt="" data-i18n-alt="hobbies.drawing3Alt" width="600" height="800">
+      </figure>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:1.4rem;">
+      <article class="card fade-in d3">
+        <h2 data-i18n="hobbies.hike.title"></h2>
+        <p data-i18n="hobbies.hike.text"></p>
+      </article>
+      <article class="card fade-in d3">
+        <h2 data-i18n="hobbies.more.title"></h2>
+        <p data-i18n="hobbies.more.text"></p>
+      </article>
+    </section>
+
+    <section class="grid grid-3" style="margin-top:1.4rem;">
+      <figure class="figure fade-in d4">
+        <img src="assets/img/peak-flag.jpg" alt="" data-i18n-alt="hobbies.flagAlt" width="600" height="450">
+      </figure>
+      <figure class="figure fade-in d4">
+        <img src="assets/img/helmet.jpg" alt="" data-i18n-alt="hobbies.helmetAlt" width="600" height="450">
+      </figure>
+      <figure class="figure fade-in d4">
+        <img src="assets/img/peak-4120.jpg" alt="" data-i18n-alt="hobbies.peakAlt" width="600" height="450">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footer.note"></p>
+    </div>
+  </footer>
+
+  <script src="i18n/kk.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
