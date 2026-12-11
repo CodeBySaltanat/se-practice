@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Alatau Trips: a small helper for a fictional mountaineering club that works out the fee for a group trip |
+| The feature (one line) | Calculate the trip fee from participants, days and equipment rental, with a 10% group discount from 6 people |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
+| Code-based stack (language, framework) | Python 3, standard library only, command line |
+| Low-code platform and plan | Google Sheets, free personal Google account |
+| Assistant (tool) | Claude (claude.ai) |
+| Exact model (with its version, or `not displayed`) | claude-opus-5-5 |
+| Environment (OS, browser, editor, runtime versions) | Windows-11-10.0.26300-SP0; Python 3.15.2; editor: Notepad and VS Code; browser for Google Sheets: Chrome |
 
 ---
 
@@ -31,6 +31,25 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+**User.** The organiser of a small student mountaineering club, Alatau Trips (fictional), who plans
+weekend and multi-day trips in the Alatau mountains for groups of friends.
+
+**Problem.** Before every trip the organiser has to tell each group how much the trip will cost.
+Today she does it by hand on a phone calculator, and the answer depends on who counts: people
+forget the equipment rental, or give the group discount to five people instead of six. Wrong totals
+cause arguments and lost money for the club.
+
+**Feature.** The organiser enters three values: the number of participants (a whole number from 1
+to 12), the number of days (a whole number from 1 to 10) and whether the group rents equipment (yes
+or no). The feature checks the values and shows one line: the total fee in tenge and whether the
+group discount was applied. The price is 6000 KZT per person per day, rental adds 2500 KZT per
+person per day, and a group of six or more gets 10% off the whole total. Invalid values give a
+clear error message instead of a total.
+
+**In scope:** the three inputs, the validation, the fee rule, the discount and the one-line result
+or error. **Out of scope:** bookings, payments, names or any personal data, accounts, saving
+history, currencies other than KZT, and seasonal prices. All prices are fictional.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +57,30 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | 2 participants, 3 days, no rental shows `Total: 36000 KZT (no discount)` | normal | T1 |
+| AC2 | Rental adds 2500 KZT per person per day: 4 participants, 2 days, yes shows `Total: 68000 KZT (no discount)` | normal | T2 |
+| AC3 | The 10% discount starts at exactly 6 participants: 6 shows `discount 10%`, 5 does not | normal | T3, T4 |
+| AC4 | Participants outside 1-12 or not a whole number (13, 2.5) show `Error: participants must be a whole number from 1 to 12` and no total | invalid input | T6, T7 |
+| AC5 | Days outside 1-10 (0) show `Error: days must be a whole number from 1 to 10` and no total | invalid input | T8 |
+| AC6 | A missing value or a rental answer other than yes/no fails safely: an error line, no total and no crash | failure | T10, T11 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | participants: whole number 1-12; days: whole number 1-10; rental: `yes` or `no` (any letter case, spaces around ignored) |
+| Outputs | one line: `Total: <whole number> KZT (discount 10%)` or `Total: <whole number> KZT (no discount)`, or one error line |
+| Rules | total = participants x days x (6000 + 2500 if rental); if participants >= 6 the total is multiplied by 0.9; checks run in the order participants, days, rental, and the first failing one is reported |
+| Error feedback | `Error: participants must be a whole number from 1 to 12`; `Error: days must be a whole number from 1 to 10`; `Error: rental must be yes or no` |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | participants 2, days 3, rental no | `Total: 36000 KZT (no discount)` |
+| 2 | participants 6, days 1, rental no | `Total: 32400 KZT (discount 10%)` |
+| 3 | participants 12, days 10, rental yes | `Total: 918000 KZT (discount 10%)` |
+| 4 | participants 13, days 2, rental no | `Error: participants must be a whole number from 1 to 12` |
 
 ---
 
@@ -141,16 +163,19 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 `boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
 `SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
 
-| ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
+| ID | Category | Input (participants, days, rental) | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 2, 3, no | `Total: 36000 KZT (no discount)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T2 | normal | 4, 2, yes | `Total: 68000 KZT (no discount)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T3 | boundary | 6, 1, no | `Total: 32400 KZT (discount 10%)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T4 | boundary | 5, 1, no | `Total: 30000 KZT (no discount)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T5 | boundary | 12, 10, yes | `Total: 918000 KZT (discount 10%)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T6 | invalid | 13, 2, no | `Error: participants must be a whole number from 1 to 12` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T7 | invalid | 2.5, 2, no | `Error: participants must be a whole number from 1 to 12` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T8 | invalid | 3, 0, yes | `Error: days must be a whole number from 1 to 10` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T9 | repeated | 2, 3, no, entered twice | `the same line both times: Total: 36000 KZT (no discount)` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T10 | error | (empty), 2, no | `Error: participants must be a whole number from 1 to 12` | not run yet | NOT RUN | not run yet | NOT RUN |
+| T11 | error | 3, 2, maybe | `Error: rental must be yes or no` | not run yet | NOT RUN | not run yet | NOT RUN |
 
 ---
 
