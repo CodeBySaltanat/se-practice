@@ -91,6 +91,13 @@
   function setLang(lang, persist) {
     if (persist) {
       try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* private mode */ }
+      // Fix (CP4, debugging): a clicked language must also replace ?lang= in the address,
+      // otherwise the old ?lang= wins over localStorage after a reload or in a copied link.
+      if (window.history && window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      }
     }
     window.I18N.currentLang = lang;
     applyTexts(lang);

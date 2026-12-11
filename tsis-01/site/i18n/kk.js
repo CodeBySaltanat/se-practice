@@ -61,7 +61,6 @@ window.I18N.kk = {
   "hobbies.hike.title": "Тау жорықтары",
   "hobbies.hike.text": "Алатаудың 15 шыңының 8-іне шықтым, оған тағы 3 шың қосылды, олардың бірі — 2А категориясы. Алматы альпинизм федерациясы маған «28 панфиловшы» шыңы (4120 м) және Хрищатый шыңы (3950 м) үшін екі сертификат берді.",
   "hobbies.more.title": "Сонымен қатар",
-  "hobbies.more.text": "Ән айту, ым-ишара тілі және карта фокустары.",
   "hobbies.flagAlt": "Мен Үлкен Алматы шыңының (3680 м) басында Қазақстан туымен",
   "hobbies.helmetAlt": "Мұздықтар аясында каскамен түскен селфи",
   "hobbies.peakAlt": "Мен «28 панфиловшы» шыңының (4120 м) басында старттық нөмірімен",
@@ -119,5 +118,14 @@ window.I18N.kk = {
   "projects.p3.tech": "Java",
   "projects.p3.role": "Командалық жоба",
   "projects.p4.tech": "React, TypeScript, Vite, Vitest",
-  "projects.p4.role": "Жеке жоба"
+  "projects.p4.role": "Жеке жоба",
+  "hobbies.more.singing": "Ән айту",
+  "hobbies.more.sign": "Ым-ишара тілін үйрену",
+  "hobbies.more.piano": "Фортепианода ойнау",
+  "hobbies.stat.years": "жыл қазақ биі",
+  "hobbies.stat.peaks": "бағындырылған шың",
+  "hobbies.stat.height": "м — ең биік шыңым",
+  "hobbies.alatau": "Алатау шыңдары: 15-тің 8-і",
+  "hobbies.galleryHint": "Үлкейту үшін суретті басыңыз",
+  "lightbox.close": "Жабу"
 };

@@ -38,62 +38,91 @@
     <h1 class="page-title fade-in" data-i18n="hobbies.heading"></h1>
     <p class="lead fade-in d1" data-i18n="hobbies.lead"></p>
 
-    <section class="grid grid-2" style="margin-top:1.5rem;">
-      <article class="card fade-in d1">
-        <h2 data-i18n="hobbies.dance.title"></h2>
-        <p data-i18n="hobbies.dance.text"></p>
-      </article>
-      <article class="card fade-in d1">
-        <h2 data-i18n="hobbies.drawing.title"></h2>
+    <section class="stats fade-in d2" aria-label="Numbers">
+      <div class="stat card"><span class="stat-num" data-count="7">7</span><span class="stat-label" data-i18n="hobbies.stat.years"></span></div>
+      <div class="stat card"><span class="stat-num" data-count="11">11</span><span class="stat-label" data-i18n="hobbies.stat.peaks"></span></div>
+      <div class="stat card"><span class="stat-num" data-count="4120">4120</span><span class="stat-label" data-i18n="hobbies.stat.height"></span></div>
+    </section>
+
+    <section class="hobby reveal" aria-labelledby="dance-title">
+      <div class="card hobby-card hobby-dance">
+        <svg class="ornament" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <path d="M60 10 C80 30 80 50 60 60 C40 50 40 30 60 10 Z M60 110 C40 90 40 70 60 60 C80 70 80 90 60 110 Z M10 60 C30 40 50 40 60 60 C50 80 30 80 10 60 Z M110 60 C90 80 70 80 60 60 C70 40 90 40 110 60 Z" fill="currentColor"/>
+        </svg>
+        <div>
+          <h2 id="dance-title" data-i18n="hobbies.dance.title"></h2>
+          <p data-i18n="hobbies.dance.text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hobby reveal" aria-labelledby="drawing-title">
+      <div class="card hobby-card">
+        <h2 id="drawing-title" data-i18n="hobbies.drawing.title"></h2>
         <p data-i18n="hobbies.drawing.text"></p>
-      </article>
+        <p class="hint" data-i18n="hobbies.galleryHint"></p>
+      </div>
+      <div class="grid grid-3 gallery">
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/drawing-1.jpg"><img src="assets/img/drawing-1.jpg" alt="" data-i18n-alt="hobbies.drawing1Alt" width="944" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.drawing1Cap"></figcaption>
+        </figure>
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/drawing-2.jpg"><img src="assets/img/drawing-2.jpg" alt="" data-i18n-alt="hobbies.drawing2Alt" width="916" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.drawing2Cap"></figcaption>
+        </figure>
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/drawing-3.jpg"><img src="assets/img/drawing-3.jpg" alt="" data-i18n-alt="hobbies.drawing3Alt" width="619" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.drawing3Cap"></figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="grid grid-3" style="margin-top:1.4rem;">
-      <figure class="figure fade-in d2">
-        <img src="assets/img/drawing-1.jpg" alt="" data-i18n-alt="hobbies.drawing1Alt" width="944" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.drawing1Cap"></figcaption>
-      </figure>
-      <figure class="figure fade-in d2">
-        <img src="assets/img/drawing-2.jpg" alt="" data-i18n-alt="hobbies.drawing2Alt" width="916" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.drawing2Cap"></figcaption>
-      </figure>
-      <figure class="figure fade-in d2">
-        <img src="assets/img/drawing-3.jpg" alt="" data-i18n-alt="hobbies.drawing3Alt" width="619" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.drawing3Cap"></figcaption>
-      </figure>
-    </section>
-
-    <section class="grid grid-2" style="margin-top:1.4rem;">
-      <article class="card fade-in d3">
-        <h2 data-i18n="hobbies.hike.title"></h2>
+    <section class="hobby reveal" aria-labelledby="hike-title">
+      <div class="card hobby-card">
+        <h2 id="hike-title" data-i18n="hobbies.hike.title"></h2>
         <p data-i18n="hobbies.hike.text"></p>
-      </article>
-      <article class="card fade-in d3">
-        <h2 data-i18n="hobbies.more.title"></h2>
-        <p data-i18n="hobbies.more.text"></p>
-      </article>
+        <p class="progress-label" id="alatau-label" data-i18n="hobbies.alatau"></p>
+        <div class="progress" role="progressbar" aria-labelledby="alatau-label" aria-valuemin="0" aria-valuemax="15" aria-valuenow="8"><span style="--value: 53.3%"></span></div>
+        <p class="hint" data-i18n="hobbies.galleryHint"></p>
+      </div>
+      <div class="grid grid-2 gallery">
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/peak-flag.jpg"><img src="assets/img/peak-flag.jpg" alt="" data-i18n-alt="hobbies.flagAlt" width="1100" height="825" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.flagCap"></figcaption>
+        </figure>
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/peak-4120.jpg"><img src="assets/img/peak-4120.jpg" alt="" data-i18n-alt="hobbies.peakAlt" width="825" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.peakCap"></figcaption>
+        </figure>
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/ridge.jpg"><img src="assets/img/ridge.jpg" alt="" data-i18n-alt="hobbies.ridgeAlt" width="825" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.ridgeCap"></figcaption>
+        </figure>
+        <figure class="figure">
+          <button type="button" class="zoom" data-full="assets/img/helmet.jpg"><img src="assets/img/helmet.jpg" alt="" data-i18n-alt="hobbies.helmetAlt" width="619" height="1100" loading="lazy"></button>
+          <figcaption data-i18n="hobbies.helmetCap"></figcaption>
+        </figure>
+      </div>
+      <p class="hint" data-i18n="hobbies.photoNote"></p>
     </section>
 
-    <section class="grid grid-2" style="margin-top:1.4rem;">
-      <figure class="figure fade-in d4">
-        <img src="assets/img/peak-flag.jpg" alt="" data-i18n-alt="hobbies.flagAlt" width="1100" height="825" loading="lazy">
-        <figcaption data-i18n="hobbies.flagCap"></figcaption>
-      </figure>
-      <figure class="figure fade-in d4">
-        <img src="assets/img/peak-4120.jpg" alt="" data-i18n-alt="hobbies.peakAlt" width="825" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.peakCap"></figcaption>
-      </figure>
-      <figure class="figure fade-in d4">
-        <img src="assets/img/ridge.jpg" alt="" data-i18n-alt="hobbies.ridgeAlt" width="825" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.ridgeCap"></figcaption>
-      </figure>
-      <figure class="figure fade-in d4">
-        <img src="assets/img/helmet.jpg" alt="" data-i18n-alt="hobbies.helmetAlt" width="619" height="1100" loading="lazy">
-        <figcaption data-i18n="hobbies.helmetCap"></figcaption>
-      </figure>
+    <section class="hobby reveal" aria-labelledby="more-title">
+      <div class="card hobby-card">
+        <h2 id="more-title" data-i18n="hobbies.more.title"></h2>
+        <ul class="chips">
+          <li data-i18n="hobbies.more.singing"></li>
+          <li data-i18n="hobbies.more.sign"></li>
+          <li data-i18n="hobbies.more.piano"></li>
+        </ul>
+      </div>
     </section>
-    <p class="lead fade-in d4" style="margin-top:1rem;font-size:.95rem;" data-i18n="hobbies.photoNote"></p>
+
+    <dialog class="lightbox" id="lightbox">
+      <button type="button" class="lightbox-close" data-i18n="lightbox.close"></button>
+      <img src="" alt="">
+      <p class="lightbox-caption"></p>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -107,5 +136,6 @@
   <script src="i18n/en.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
 </body>
 </html>

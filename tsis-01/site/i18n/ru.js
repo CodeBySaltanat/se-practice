@@ -61,7 +61,6 @@ window.I18N.ru = {
   "hobbies.hike.title": "Горные походы",
   "hobbies.hike.text": "Покорила 8 из 15 вершин Алатау плюс ещё 3, одна из них — 2А категории. Алматинская федерация альпинизма выдала мне два сертификата: за пик «28 панфиловцев» (4120 м) и Хрищатый пик (3950 м).",
   "hobbies.more.title": "А ещё",
-  "hobbies.more.text": "Пение, жестовый язык и карточные фокусы.",
   "hobbies.flagAlt": "Я на вершине Большого Алматинского пика (3680 м) с флагом Казахстана",
   "hobbies.helmetAlt": "Селфи в каске на фоне ледников",
   "hobbies.peakAlt": "Я на вершине пика «28 панфиловцев» (4120 м) со стартовым номером",
@@ -119,5 +118,14 @@ window.I18N.ru = {
   "projects.p3.tech": "Java",
   "projects.p3.role": "Командный проект",
   "projects.p4.tech": "React, TypeScript, Vite, Vitest",
-  "projects.p4.role": "Индивидуальный проект"
+  "projects.p4.role": "Индивидуальный проект",
+  "hobbies.more.singing": "Пение",
+  "hobbies.more.sign": "Изучаю жестовый язык",
+  "hobbies.more.piano": "Игра на пианино",
+  "hobbies.stat.years": "лет казахского танца",
+  "hobbies.stat.peaks": "покорённых вершин",
+  "hobbies.stat.height": "м — моя самая высокая вершина",
+  "hobbies.alatau": "Вершины Алатау: 8 из 15",
+  "hobbies.galleryHint": "Нажмите на изображение, чтобы увеличить",
+  "lightbox.close": "Закрыть"
 };

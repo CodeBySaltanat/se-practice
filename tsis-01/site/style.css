@@ -465,3 +465,49 @@ main {
   margin-top: 0.5rem;
   font-size: 0.95rem;
 }
+
+/* ---- CP4: interactive touches ---- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.card { transition: transform .3s ease, box-shadow .3s ease; }
+.card:hover { transform: translateY(-4px); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.stat { text-align: center; padding: 1.2rem .8rem; }
+.stat-num { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.6rem; font-weight: 700; color: var(--pink-700); line-height: 1; }
+.stat-label { display: block; margin-top: .4rem; font-size: .9rem; }
+
+.hobby { margin-top: 2.2rem; }
+.hobby .gallery { margin-top: 1.2rem; }
+.hobby-dance { display: flex; gap: 1.4rem; align-items: center; background: linear-gradient(135deg, rgba(250,223,229,.85), rgba(232,241,248,.85)); }
+.ornament { flex: 0 0 90px; width: 90px; height: 90px; color: #d98aa0; animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hint { font-size: .9rem; opacity: .8; margin-top: .6rem; }
+
+.progress-label { margin-top: 1rem; font-weight: 600; }
+.progress { height: 12px; border-radius: 999px; background: rgba(169,203,230,.35); overflow: hidden; margin-top: .4rem; }
+.progress span { display: block; height: 100%; width: var(--value); border-radius: inherit; background: linear-gradient(90deg, #a9cbe6, #f0b7c4); }
+
+.chips { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips li { padding: .5rem 1rem; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid rgba(240,183,196,.8); }
+
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); }
+.zoom img { transition: transform .4s ease; }
+.zoom:hover img, .zoom:focus-visible img { transform: scale(1.03); }
+
+.lightbox { border: 0; padding: 1rem; border-radius: var(--radius); max-width: min(92vw, 900px); background: rgba(255,255,255,.96); }
+.lightbox::backdrop { background: rgba(60,40,60,.55); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; border-radius: 12px; }
+.lightbox-caption { text-align: center; margin-top: .6rem; }
+.lightbox-close { float: right; margin-bottom: .5rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid #c9d8e6; background: #fff; cursor: pointer; }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .hobby-dance { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .ornament { animation: none; }
+  .card, .zoom img { transition: none; }
+}

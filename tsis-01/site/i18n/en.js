@@ -61,7 +61,6 @@ window.I18N.en = {
   "hobbies.hike.title": "Mountain hiking",
   "hobbies.hike.text": "I have climbed 8 of the 15 Alatau peaks plus 3 more, one of them a 2A-category peak. The Almaty Mountaineering Federation awarded me two certificates: for Peak 28 Panfilov Heroes (4120 m) and Khrishchaty Peak (3950 m).",
   "hobbies.more.title": "Also",
-  "hobbies.more.text": "Singing, sign language and card tricks.",
   "hobbies.flagAlt": "Me on the summit of Big Almaty Peak (3680 m) with the flag of Kazakhstan",
   "hobbies.helmetAlt": "Selfie in a climbing helmet with glaciers behind",
   "hobbies.peakAlt": "Me on the summit of Peak 28 Panfilov Heroes (4120 m) with my race number",
@@ -119,5 +118,14 @@ window.I18N.en = {
   "projects.p3.tech": "Java",
   "projects.p3.role": "Team project",
   "projects.p4.tech": "React, TypeScript, Vite, Vitest",
-  "projects.p4.role": "Individual project"
+  "projects.p4.role": "Individual project",
+  "hobbies.more.singing": "Singing",
+  "hobbies.more.sign": "Learning sign language",
+  "hobbies.more.piano": "Playing the piano",
+  "hobbies.stat.years": "years of Kazakh dance",
+  "hobbies.stat.peaks": "peaks climbed",
+  "hobbies.stat.height": "m — my highest summit",
+  "hobbies.alatau": "Alatau peaks: 8 of 15",
+  "hobbies.galleryHint": "Click a picture to enlarge it",
+  "lightbox.close": "Close"
 };
