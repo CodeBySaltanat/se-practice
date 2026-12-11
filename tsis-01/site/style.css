@@ -3,6 +3,7 @@
   --pink-100: #fadfe5;
   --pink-300: #f0b7c4;
   --pink-500: #c96f85;
+  --pink-600: #a34b63; /* CP4: buttons and the current menu item, 5.6:1 with white (axe colour-contrast) */
   --pink-700: #8f3d52;
   --blue-50: #eff6fb;
   --blue-100: #dcecf7;
@@ -136,7 +137,7 @@ a:hover { color: var(--pink-700); }
 }
 
 .site-nav a[aria-current="page"] {
-  background: var(--pink-500);
+  background: var(--pink-600);
   color: var(--white);
 }
 
@@ -188,9 +189,13 @@ a:hover { color: var(--pink-700); }
 }
 
 .hero-art {
+  /* CP4 fix (user test): the SVG is now a background layer, so the hero grows with its text
+     and the long Kazakh and Russian lines no longer push the name out of the box on phones */
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: clamp(260px, 45vw, 480px);
+  height: 100%;
 }
 
 .hero-art .layer {
@@ -206,8 +211,8 @@ a:hover { color: var(--pink-700); }
 }
 
 .hero-text {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  min-height: clamp(300px, 45vw, 520px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -257,7 +262,7 @@ a:hover { color: var(--pink-700); }
 }
 
 .btn-primary {
-  background: var(--pink-500);
+  background: var(--pink-600);
   color: var(--white);
   box-shadow: 0 6px 18px rgba(201, 111, 133, 0.35);
 }
@@ -511,3 +516,33 @@ main {
   .ornament { animation: none; }
   .card, .zoom img { transition: none; }
 }
+
+/* ---- CP4: portrait in the hero, terminal card, peaks chart ---- */
+.hero-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: 50% 25%;
+  border: 4px solid rgba(255,255,255,.85); box-shadow: var(--shadow); margin-bottom: .8rem; }
+
+.terminal { margin-top: 2.5rem; background: #2b2633; color: #f3e9ee; border-radius: var(--radius); box-shadow: var(--shadow);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .95rem; overflow: hidden; }
+.terminal-bar { display: flex; gap: .4rem; padding: .7rem 1rem; background: #3a3344; }
+.terminal-bar i { width: 12px; height: 12px; border-radius: 50%; background: #f0b7c4; }
+.terminal-bar i:nth-child(2) { background: #f6e1a8; } .terminal-bar i:nth-child(3) { background: #bfe3c7; }
+.terminal pre { margin: 0; padding: 1rem 1.2rem 1.3rem; white-space: pre-wrap; word-break: break-word; }
+.terminal .ln { display: block; opacity: 0; animation: lineIn .4s ease forwards; }
+.terminal .cmd::before { content: "$ "; color: #a9cbe6; }
+.terminal .out { color: #f6c8d3; }
+.terminal .cursor { display: inline-block; width: .6em; height: 1em; background: #f3e9ee; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes lineIn { to { opacity: 1; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+.peaks { margin-top: 1.2rem; }
+.peaks h3 { margin-bottom: .3rem; }
+.peaks-chart { display: flex; align-items: flex-end; gap: .8rem; height: 210px; padding: 0 .4rem; border-bottom: 2px solid rgba(143,61,82,.25); }
+.peak-btn { flex: 1; position: relative; border: 0; padding: 0; cursor: pointer; background: none;
+  height: calc((var(--h) - 3400) / 800 * 100%); min-height: 40px; }
+.peak-btn::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #eef3f9 0 14%, #a9cbe6 14% 60%, #c9d8c5 60%); transition: filter .25s, transform .25s; transform-origin: bottom; }
+.peak-btn:hover::before, .peak-btn:focus-visible::before, .peak-btn[aria-pressed="true"]::before { filter: saturate(1.6) brightness(.95); transform: scaleY(1.04); }
+.peak-btn[aria-pressed="true"]::after { content: "▲"; position: absolute; top: -1.4rem; left: 50%; transform: translateX(-50%); color: var(--pink-700); font-size: .8rem; }
+.peak-info { margin-top: .8rem; min-height: 1.6em; font-weight: 600; color: var(--pink-700); }
+@media (prefers-reduced-motion: reduce) { .terminal .ln, .terminal .cursor { animation: none; opacity: 1; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

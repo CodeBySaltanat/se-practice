@@ -65,4 +65,18 @@
     box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
     box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
   }
+
+  // 5. The peaks chart: a click (or Enter) shows the peak's name and height in the current language.
+  var info = document.getElementById('peaks-info');
+  if (info) {
+    var peaks = document.querySelectorAll('.peak-btn');
+    peaks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        peaks.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var lang = (window.I18N && window.I18N.currentLang) || 'en';
+        var dict = window.I18N[lang] || window.I18N.en;
+        info.textContent = dict[btn.getAttribute('data-name')] + ' — ' + btn.getAttribute('data-h') + ' ' + dict['unit.m'];
+      });
+    });
+  }
 })();

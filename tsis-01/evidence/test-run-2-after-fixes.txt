@@ -1,0 +1,12 @@
+T-01 PASS - index: 5 links, current "Home"; about: 5 links, current "About"; hobbies: 5 links, current "Hobbies"; projects: 5 links, current "Projects"; contact: 5 links, current "Contact"
+T-02 PASS - lang=kk, title "Мен туралы — Салтанат Султанахмет", empty texts 0, still on about.html?lang=kk
+T-03 PASS - /projects.html?lang=ru, lang=ru, heading "Проекты"
+T-04 PASS - after the click and a reload: ?lang=kk lang=kk
+T-05 PASS - horizontal scroll on: no page; the menu button opened the navigation: true
+T-06 PASS - desktop 1280x800: {"name":true,"role":true,"proj":true,"contact":true}; iPhone 13 390x844: {"name":true,"role":true,"proj":true,"contact":true}
+T-07 PASS - 8 distinct links; broken internal: none; external: https://github.com/CodeBySaltanat, mailto:s_sultanakhmet@kbtu.kz
+T-08 PASS - empty submit: 3 errors in Kazakh ("Атыңызды енгізіңіз."); invalid e-mail: "Дұрыс электрондық пошта мекенжайын енгізіңіз."; valid input: mailto request mailto:s_sultanakhmet@kbtu.kz?subject=%D0%A5%D0%B0%D0%B1%D0%
+T-09 PASS - index: 0 violations; about: 0 violations; hobbies: 0 violations; projects: 0 violations; contact: 0 violations; 404: 0 violations
+T-11 PASS - all .jpg requests blocked: images without alt 0, captions still shown, layout intact (no horizontal scroll: true)
+T-14 PASS - Enter on the first picture opened the dialog: true; Escape closed it: true
+page errors: none

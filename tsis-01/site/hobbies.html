@@ -84,6 +84,17 @@
         <p data-i18n="hobbies.hike.text"></p>
         <p class="progress-label" id="alatau-label" data-i18n="hobbies.alatau"></p>
         <div class="progress" role="progressbar" aria-labelledby="alatau-label" aria-valuemin="0" aria-valuemax="15" aria-valuenow="8"><span style="--value: 53.3%"></span></div>
+        <div class="peaks">
+          <h3 data-i18n="peaks.title"></h3>
+          <p class="hint" data-i18n="peaks.hint"></p>
+          <div class="peaks-chart" role="group" aria-labelledby="peaks-info">
+            <button type="button" class="peak-btn" style="--h:3680" data-h="3680" data-name="peak.bap" aria-pressed="false"><span class="sr-only" data-i18n="peak.bap"></span></button>
+            <button type="button" class="peak-btn" style="--h:3950" data-h="3950" data-name="peak.khr" aria-pressed="false"><span class="sr-only" data-i18n="peak.khr"></span></button>
+            <button type="button" class="peak-btn" style="--h:4075" data-h="4075" data-name="peak.kar" aria-pressed="false"><span class="sr-only" data-i18n="peak.kar"></span></button>
+            <button type="button" class="peak-btn" style="--h:4120" data-h="4120" data-name="peak.p28" aria-pressed="false"><span class="sr-only" data-i18n="peak.p28"></span></button>
+          </div>
+          <p class="peak-info" id="peaks-info" aria-live="polite"></p>
+        </div>
         <p class="hint" data-i18n="hobbies.galleryHint"></p>
       </div>
       <div class="grid grid-2 gallery">
@@ -120,7 +131,7 @@
 
     <dialog class="lightbox" id="lightbox">
       <button type="button" class="lightbox-close" data-i18n="lightbox.close"></button>
-      <img src="" alt="">
+      <img alt="">
       <p class="lightbox-caption"></p>
     </dialog>
   </main>
